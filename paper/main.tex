@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Refuting the 2/3 Conjecture for Eight-Copy Universal Magic State Concentration},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\KSP}{\mathrm{KSP}}
+\newcommand{\CSP}{\mathrm{CSP}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\spanop}{\mathrm{span}}
+\newcommand{\Zring}{\mathbb{Z}[i]}
+
+\title{\textbf{Refuting the $2/3$ Conjecture for Eight-Copy Universal Magic State Concentration:\\[2pt]
+Explicit Stabilizer Protocols, Kraus-Stabilizer-Preserving Saturation,\\[2pt]
+and Parity-Sector Optimality}}
+
+\author{Lluis Eriksson\\[4pt]
+\normalsize Independent Researcher, \"Ostersund, Sweden\\
+\normalsize \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Universal magic state concentration transforms $n$ identical copies of an arbitrary unknown pure single-qubit state $\ket{\psi}$ into a target non-stabilizer resource state using only free stabilizer operations, with success probability proportional to a state-dependent magic monotone. Rizzo and Leone (2026) proved that $n=6$ copies are necessary and sufficient to concentrate universally into the three-qubit controlled-controlled-$Z$ state $\ket{\CCZ}$, established that every universal protocol for $6 \le n \le 9$ is governed by the linear stabilizer R\'enyi-3 monotone $m_3(\psi) = \frac{1}{2}(1 - x^6 - y^6 - z^6)$, and proved the eight-copy bounds $\frac{2}{3} m_3(\psi) \le p_8^*(\psi) \le \frac{7}{6} m_3(\psi)$, leaving open whether $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ (QIQCOP \texttt{op\_bc61eaba5c332fec}).
+
+We refute this conjecture by $+50\%$ and characterize the operational structure of eight-copy universal concentration through five coupled results. First, using the octahedral invariant $\Phi_6(u,v) = uv(u^4-v^4)$ and the exact Gram matrices of $\mathcal{V}_n = \Phi_6 \cdot \Sym^{n-6}(\mathbb{C}^2)$, we derive the closed-form universal completely positive (CP) ceilings $p_n^{\CP}(\psi) \le c_n^{\CP} m_3(\psi)$ with $(c_6^{\CP}, c_7^{\CP}, c_8^{\CP}, c_9^{\CP}) = (\frac{1}{2}, \frac{7}{8}, \frac{7}{6}, \frac{7}{5})$ and prove the exact breakdown of $m_3$-proportionality at $n=10$. Second, we construct an explicit ancilla-free, catalyst-free adaptive stabilizer protocol $\Lambda_{\mathrm{stab}} \in \mathcal{U}_8$ using only four mutually commuting Pauli measurements per branch (in the $U_S$-aligned frame) that achieves $p_{\Lambda_{\mathrm{stab}}}(\psi) = m_3(\psi)$ identically for all pure qubit states $\psi$, narrowing the eight-copy stabilizer window to $[1, \frac{7}{6}] m_3(\psi)$. Third, we construct an explicit completely Kraus-stabilizer-preserving (hence both Kraus-stabilizer-preserving and completely stabilizer-preserving) quantum instrument $\Lambda_{\CSP}$ with $15$ accepted Kraus operators that achieves $p_{\Lambda_{\CSP}}(\psi) = \frac{7}{6} m_3(\psi) = p_8^{\CP}(\psi)$ identically, saturating the universal CP ceiling. Fourth, we prove a universal ancilla-elimination theorem for trivial-stabilizer targets ($m \le n$) and identify the exact $4$-qubit flat-spectrum residual state $\ket{\eta_-}$ (Pauli spectrum $\{1^1, (\frac{1}{3})^{135}, 0^{120}\}$), proving by exhaustive classification of all $255$ nontrivial $4$-qubit Paulis ($135$ yielding $\frac{2}{3}\ket{\CCZ} \oplus \frac{1}{3}\mathrm{stab}$ and $120$ yielding $\frac{1}{2}+\frac{1}{2}$ non-$\ket{\CCZ}$ branches with flat spectrum $\{1^1,(\frac{1}{3})^{63}\}$) that $p_{\max}^{\Stab}(\ket{\eta_-} \to \ket{\CCZ}) = \frac{2}{3} < 1 = p_{\max}^{\mathrm{CKSP}}(\ket{\eta_-} \to \ket{\CCZ})$. Fifth, we certify by exact zero-float Bellman dynamic programming over all $4095$ nontrivial $6$-qubit Paulis ($153$ orbits under $S_4 \times \mathbb{Z}_2$) that $m_3(\psi)$ is strictly optimal over all adaptive stabilizer protocols $\mathcal{U}_8^{\mathrm{par}}$ that begin by measuring the global parity operators $(X^{\otimes 8}, Z^{\otimes 8})$, yielding a strict separation $p_8^{\Stab,\mathrm{par}}(\psi) = m_3(\psi) < \frac{7}{6} m_3(\psi) = p_8^{\mathrm{CKSP}}(\psi) = p_8^{\KSP}(\psi) = p_8^{\CSP}(\psi) = p_8^{\CP}(\psi)$, and establish a necessary leaf condition classifying all $55$ canonical even-weight Venn triples with nonzero $\mathcal{V}_8$ support. The invariant-theoretic identities, CPTP and branch-decoder identities, arbitrary-$n$ operator ancilla-elimination identities, $8$-to-$6$ Bell seam, and $255$-Pauli obstruction witnesses are machine-checked in pure-Init Lean 4.36.0 ($113$ public theorems, $162$ total, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, $0$ \texttt{native\_decide}), while leaf-Clifford decoupling, symbolic output assembly, constructive $135$-branch Clifford certification, full $240$-branch spectra, the $153$-orbit Bellman optimality certificate, and the $55$-triple census are proved in the text and certified by zero-float integer verification scripts (\texttt{AST=(0,0,0)}).
+
+\medskip
+\noindent\textbf{Companion repository:}
+\url{https://github.com/lluiseriksson/ccz-eight-copy-concentration} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+Non-stabilizer (``magic'') states are the essential fuel for fault-tolerant universal quantum computation in the stabilizer paradigm~\cite{bravyi2005universal,veitch2014resource,howard2017application}. While standard magic state distillation protocols are engineered for a fixed known input state (typically noisy copies of $\ket{T}$ or $\ket{H}$), Rizzo and Leone~\cite{rizzo2026universal} introduced \emph{universal magic state concentration}: probabilistic protocols~\cite{regula2022probabilistic} built solely from stabilizer operations that take $n$ copies $\ket{\psi}^{\otimes n}$ of an \emph{arbitrary, unknown} pure single-qubit state $\ket{\psi} = u\ket{0} + v\ket{1}$ ($|u|^2 + |v|^2 = 1$) and output an exact target magic state, specifically the canonical three-qubit non-Clifford resource state
+\begin{equation}
+  \ket{\CCZ} = \frac{1}{2\sqrt{2}} \sum_{x \in \{0,1\}^3} (-1)^{x_0 x_1 x_2} \ket{x},
+\end{equation}
+which can in turn catalyze two $\ket{T}$ states~\cite{gidney2019efficient}. Because every stabilizer operation maps stabilizer states to mixtures of stabilizer states, any universal protocol $\Lambda$ that outputs exact $\ket{\CCZ}$ on its accepted branches must accept with probability $0$ on all six pure single-qubit stabilizer states
+\begin{equation}
+  \mathcal{S}_1 = \{\ket{0}, \ket{1}, \ket{+}, \ket{-}, \ket{+i}, \ket{-i}\}.
+\end{equation}
+
+Let $(x, y, z) = (\bra{\psi}X\ket{\psi}, \bra{\psi}Y\ket{\psi}, \bra{\psi}Z\ket{\psi})$ be the Bloch vector of $\ket{\psi}$, and define the linear stabilizer R\'enyi-3 magic monotone~\cite{leone2022stabilizer,rizzo2026universal}
+\begin{equation}
+  m_3(\psi) \coloneqq \frac{1}{2}\bigl(1 - x^6 - y^6 - z^6\bigr).
+\end{equation}
+Rizzo and Leone~\cite{rizzo2026universal} proved that $n=6$ copies are both necessary and sufficient for universal concentration into $\ket{\CCZ}$, achieving $p_6^*(\psi) = \frac{1}{2} m_3(\psi)$; that every universal protocol for $n \le 9$ has acceptance probability bounded by a constant multiple of $m_3(\psi)$; and that for $n=8$ copies the optimal universal stabilizer concentration probability $p_8^*(\psi)$ satisfies
+\begin{equation}
+  \frac{2}{3} m_3(\psi) \le p_8^*(\psi) \le \frac{7}{6} m_3(\psi).
+\end{equation}
+The problem of closing this gap was formulated as Open Problem \texttt{op\_bc61eaba5c332fec} on QIQCOP~\cite{qiqcop_ccz8}, which explicitly asks whether $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ holds for every pure qubit state $\psi$, where the class $\mathcal{U}_8$ of universal eight-copy stabilizer protocols consists of adaptive sequences of stabilizer ancillas, Clifford unitaries, Pauli measurements, classical feedforward, and discarding (as distinct from arbitrary stabilizer-preserving quantum channels~\cite{seddon2019quantifying,wang2019quantifying,heimendahl2022axiomatic}).
+
+In this paper we refute the $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ conjecture by a factor of $3/2$ ($+50\%$) and analyze the invariant-theoretic, operational, and obstruction structure of eight-copy universal concentration. Table~\ref{tab:summary} summarizes the main quantitative results established by Theorems~\ref{thm:invariant} through~\ref{thm:bellman}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of eight-copy universal concentration probabilities into $\ket{\CCZ}$, expressed in units of $m_3(\psi) = \frac{1}{2}(1 - x^6 - y^6 - z^6)$, together with the residual $4$-qubit obstruction on $\ket{\eta_-}$.}
+\label{tab:summary}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Protocol class / regime & Probability & Factor of $m_3$ & Reference \\
+\midrule
+Rizzo--Leone (2026) lower bound ($\mathcal{U}_8$) & $\frac{2}{3} m_3(\psi)$ & $2/3$ & \cite{rizzo2026universal} \\
+\textbf{Explicit 0-ancilla $\Lambda_{\mathrm{stab}} \in \mathcal{U}_8$} & $m_3(\psi)$ & $1$ & \textbf{Thm.~\ref{thm:stab}} \\
+\textbf{Parity-sector optimum ($\mathcal{U}_8^{\mathrm{par}}$)} & $m_3(\psi)$ & $1$ & \textbf{Thm.~\ref{thm:bellman}(a)} \\
+Unrestricted stabilizer ($\mathcal{U}_8$) & $\in [1, \frac{7}{6}] m_3(\psi)$ & $\in [1, 7/6]$ & Thms.~\ref{thm:invariant}, \ref{thm:stab}, \ref{thm:bellman}(b) \\
+\textbf{Explicit CKSP/CSP $\Lambda_{\CSP}$} & $\frac{7}{6} m_3(\psi)$ & $7/6$ & \textbf{Thm.~\ref{thm:ksp}} \\
+\textbf{Universal CP ceiling $p_8^{\CP}(\psi)$} & $\frac{7}{6} m_3(\psi)$ & $7/6$ & \textbf{Thm.~\ref{thm:invariant}} \\
+\midrule
+$\ket{\eta_-} \to \ket{\CCZ}$ (stabilizer + ancillas) & $2/3$ & (branch) & \textbf{Thm.~\ref{thm:obstruction}} \\
+$\ket{\eta_-} \to \ket{\CCZ}$ (4-Kraus CKSP, 3 acc.) & $1$ & (branch) & \textbf{Thms.~\ref{thm:ksp}, \ref{thm:obstruction}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Organization of the paper.}
+The five main results are organized as follows:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Theorem~\ref{thm:invariant} (Section~\ref{sec:invariant}):} We show that the orthogonal complement $\mathcal{V}_n = (\mathcal{S}_{\mathrm{stab}}^{(n)})^\perp \subset \Sym^n(\mathbb{C}^2)$ equals $\Phi_6 \cdot \Sym^{n-6}(\mathbb{C}^2)$ where $\Phi_6(u,v) = uv(u^4-v^4)$ is Klein's degree-$6$ octahedral invariant~\cite{klein1884icosahedron}, satisfying $12|\Phi_6(u,v)|^2 = (|u|^2+|v|^2)^6 - x^6 - y^6 - z^6 = 2m_3(\psi)$. For $n \in \{6,7,8,9\}$, the Gram matrix of $\mathcal{V}_n$ is strictly diagonal, producing the exact universal CP ceilings $c_n^{\CP} = (\frac{1}{2}, \frac{7}{8}, \frac{7}{6}, \frac{7}{5})$; at $n=10$, the first off-diagonal coupling appears and $m_3$-proportionality breaks identically.
+  \item \textbf{Theorem~\ref{thm:stab} (Section~\ref{sec:stab}):} Exploiting the $n=8$ decomposition of $\mathcal{V}_8$ across the three nontrivial global parity sectors $(X^{\otimes 8}, Z^{\otimes 8}) \in \{(-1,-1), (+1,-1), (-1,+1)\}$, we construct an explicit ancilla-free, catalyst-free adaptive stabilizer protocol $\Lambda_{\mathrm{stab}} \in \mathcal{U}_8$ using only four mutually commuting Pauli measurements per branch that achieves $p_{\Lambda_{\mathrm{stab}}}(\psi) = m_3(\psi)$ identically, refuting $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ by $+50\%$.
+  \item \textbf{Theorem~\ref{thm:ksp} (Section~\ref{sec:ksp}):} On the single lossy branch ($Q=-1$) of $\Lambda_{\mathrm{stab}}$, replacing the final Pauli measurement $Z_1$ by a four-Kraus instrument built from three mutually commuting Pauli projectors satisfying $Z_1 Z_2 = Z_3$ yields a completely Kraus-stabilizer-preserving ($\mathrm{CKSP}$, hence both $\KSP$ and $\CSP$) instrument $\Lambda_{\CSP}$ that achieves $p_{\Lambda_{\CSP}}(\psi) = \frac{7}{6} m_3(\psi) = p_8^{\CP}(\psi)$ identically.
+  \item \textbf{Theorem~\ref{thm:obstruction} (Section~\ref{sec:obstruction}):} To explain why $\Lambda_{\mathrm{stab}}$ loses exactly $\frac{1}{6} m_3(\psi)$ on the $Q=-1$ branch while $\Lambda_{\CSP}$ loses nothing, we prove a general ancilla-elimination theorem for trivial-stabilizer targets ($m \le n$) and isolate the $4$-qubit residual state $\ket{\eta_-}$. Exhaustive classification of all $255$ nontrivial $4$-qubit Pauli measurements shows that every single measurement either yields $\frac{2}{3}\ket{\CCZ} \oplus \frac{1}{3}\mathrm{stab}$ ($135$ Paulis) or splits into two branches with the flat Hoggar-type SIC Pauli spectrum $\{1^1, (\frac{1}{3})^{63}\}$~\cite{hoggar1998lines,zhu2015mutually} and zero $\ket{\CCZ}$ yield ($120$ Paulis).
+  \item \textbf{Theorem~\ref{thm:bellman} (Section~\ref{sec:bellman}):} Using exact zero-float dynamic programming over all $4095$ nontrivial $6$-qubit Paulis ($153$ Clifford orbits under $S_4 \times \mathbb{Z}_2$) on the joint parity-sector subspace $\spanop\{\ket{v_{11}}, \ket{w_{\mathrm{bad}}}\}$, we prove that $m_3(\psi)$ is the exact global maximum over all parity-first adaptive stabilizer protocols $\mathcal{U}_8^{\mathrm{par}}$, establishing a strict operational separation $p_8^{\Stab,\mathrm{par}}(\psi) = m_3(\psi) < \frac{7}{6} m_3(\psi) = p_8^{\mathrm{CKSP}}(\psi)$. We then prove the Even-Weight Triple Characterization Lemma as a necessary condition on every accepted leaf of an unrestricted protocol in $\mathcal{U}_8$, classifying all $55$ canonical triples with nonzero $\mathcal{V}_8$ support and stating the remaining open problem on $\mathcal{U}_8 \setminus \mathcal{U}_8^{\mathrm{par}}$.
+\end{enumerate}
+Section~\ref{sec:formal} documents our pure-Init Lean 4.36.0 formalization and exact zero-float verification suite.
+
+\section{Invariant-Theoretic Decomposition and Exact Universal CP Ceilings for \texorpdfstring{$6 \le n \le 9$}{6 <= n <= 9}}
+\label{sec:invariant}
+
+Let $\mathcal{H}_n = (\mathbb{C}^2)^{\otimes n}$ denote the $n$-qubit Hilbert space and let $\Sym^n(\mathbb{C}^2) \subset \mathcal{H}_n$ be the $(n+1)$-dimensional symmetric subspace spanned by the unnormalized Dicke vectors
+\begin{equation}
+  \ket{uD_k^{(n)}} \coloneqq \sum_{\substack{x \in \{0,1\}^n \\ |x| = k}} \ket{x}, \qquad k \in \{0, 1, \dots, n\},
+\end{equation}
+which satisfy $\braket{uD_j^{(n)}}{uD_k^{(n)}} = \delta_{jk}\binom{n}{k}$. Under the standard isomorphism $\Sym^n(\mathbb{C}^2) \cong \mathbb{C}[u,v]_n$ identifying $\ket{\psi}^{\otimes n} = (u\ket{0} + v\ket{1})^{\otimes n} = \sum_{k=0}^n u^{n-k} v^k \ket{uD_k^{(n)}}$ with a reproducing evaluation functional on homogeneous degree-$n$ polynomials, a homogeneous polynomial $P(u,v) = \sum_{k=0}^n a_k u^{n-k} v^k$ corresponds to the symmetric vector
+\begin{equation}
+  \ket{P} = \sum_{k=0}^n \frac{a_k}{\binom{n}{k}} \ket{uD_k^{(n)}} \in \Sym^n(\mathbb{C}^2),
+\end{equation}
+so that $\braket{P^*}{\psi^{\otimes n}} = P(u,v)$ for all $(u,v) \in \mathbb{C}^2$ (where $P^*(u,v) \coloneqq \sum_{k=0}^n \bar{a}_k u^{n-k} v^k$ denotes coefficient-wise complex conjugation), and the induced $\mathrm{SU}(2)$-invariant inner product on $\mathbb{C}[u,v]_n$ is diagonal in the monomial basis:
+\begin{equation}
+  \label{eq:fock-ip}
+  \langle u^{n-a} v^a, u^{n-b} v^b \rangle_n = \frac{\delta_{ab}}{\binom{n}{a}}.
+\end{equation}
+
+Define the stabilizer span $\mathcal{S}_{\mathrm{stab}}^{(n)} \coloneqq \spanop\{\ket{\sigma}^{\otimes n} : \sigma \in \mathcal{S}_1\} \subset \Sym^n(\mathbb{C}^2)$ and its orthogonal complement $\mathcal{V}_n \coloneqq \bigl(\mathcal{S}_{\mathrm{stab}}^{(n)}\bigr)^\perp \cap \Sym^n(\mathbb{C}^2)$. For any linear Kraus operator $K : \mathcal{H}_n \to \mathcal{H}_m$ belonging to an accepted branch of a universal concentration channel (or, more generally, any completely positive trace-non-increasing map $\mathcal{E}_{\mathrm{acc}}(\rho) = \sum_\alpha K_\alpha \rho K_\alpha^\dagger$ satisfying $\mathcal{E}_{\mathrm{acc}}(\ketbra{\sigma}{\sigma}^{\otimes n}) = 0$ for all $\sigma \in \mathcal{S}_1$ and $\sum_\alpha K_\alpha^\dagger K_\alpha \le I_{2^n}$), each Kraus operator satisfies $K_\alpha \ket{\sigma}^{\otimes n} = 0$ for all $\sigma \in \mathcal{S}_1$. Consequently, on $\Sym^n(\mathbb{C}^2)$ every $K_\alpha$ factors through the orthogonal projector $\Pi_{\mathcal{V}_n}$ onto $\mathcal{V}_n$:
+\begin{align}
+  \label{eq:cp-bound}
+  p_{\mathcal{E}_{\mathrm{acc}}}(\psi)
+  &= \bra{\psi}^{\otimes n} \Bigl(\sum_\alpha K_\alpha^\dagger K_\alpha\Bigr) \ket{\psi}^{\otimes n} \nonumber \\
+  &= \bra{\psi}^{\otimes n} \Pi_{\mathcal{V}_n} \Bigl(\sum_\alpha K_\alpha^\dagger K_\alpha\Bigr) \Pi_{\mathcal{V}_n} \ket{\psi}^{\otimes n}
+  \le \bra{\psi}^{\otimes n} \Pi_{\mathcal{V}_n} \ket{\psi}^{\otimes n}.
+\end{align}
+Thus the universal CP ceiling is given by the diagonal reproducing kernel $K_{\mathcal{V}_n}(\psi, \psi) \coloneqq \bra{\psi}^{\otimes n} \Pi_{\mathcal{V}_n} \ket{\psi}^{\otimes n}$.
+
+\begin{lemma}[Octahedral invariant and Bloch identity]
+\label{lem:phi6}
+Define the degree-$6$ homogeneous polynomial $\Phi_6(u,v) \coloneqq uv(u^4 - v^4)$ and the three quadratic covariants
+\begin{equation}
+  A(u,v) \coloneqq u^2 + v^2, \qquad B(u,v) \coloneqq u^2 - v^2, \qquad C(u,v) \coloneqq 2uv.
+\end{equation}
+Let $r \coloneqq |u|^2 + |v|^2$, $x \coloneqq u\bar{v} + \bar{u}v$, $y \coloneqq i(u\bar{v} - \bar{u}v)$, and $z \coloneqq |u|^2 - |v|^2$. Then for all $(u,v) \in \mathbb{C}^2$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item $A B C = 2\Phi_6(u,v)$, and $|A|^2 = r^2 - y^2$, $|B|^2 = r^2 - x^2$, $|C|^2 = r^2 - z^2$.
+  \item $|A|^2 + |B|^2 + |C|^2 = 2r^2$.
+  \item $12 |\Phi_6(u,v)|^2 = r^6 - x^6 - y^6 - z^6$. In particular, on the Bloch sphere ($r=1$), $m_3(\psi) = 6|\Phi_6(u,v)|^2$.
+  \item $\Phi_6(u,v) = 0$ if and only if $(u,v)$ represents one of the six stabilizer states in $\mathcal{S}_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct expansion yields $ABC = (u^2+v^2)(u^2-v^2)(2uv) = 2uv(u^4-v^4) = 2\Phi_6(u,v)$. For the moduli, note that $x^2 + y^2 + z^2 = r^2$ and
+\begin{align*}
+  |A|^2 &= |u|^4 + |v|^4 + u^2\bar{v}^2 + \bar{u}^2 v^2 = r^2 + (u\bar{v} - \bar{u}v)^2 = r^2 - y^2, \\
+  |B|^2 &= |u|^4 + |v|^4 - u^2\bar{v}^2 - \bar{u}^2 v^2 = r^2 - (u\bar{v} + \bar{u}v)^2 = r^2 - x^2, \\
+  |C|^2 &= 4|u|^2|v|^2 = (|u|^2 + |v|^2)^2 - (|u|^2 - |v|^2)^2 = r^2 - z^2.
+\end{align*}
+Summing gives $|A|^2 + |B|^2 + |C|^2 = 3r^2 - (x^2+y^2+z^2) = 2r^2$, establishing~(i) and~(ii). Taking the product of the three identities in~(i) gives
+\begin{align*}
+  4|\Phi_6|^2 = |A|^2|B|^2|C|^2 &= (r^2-x^2)(r^2-y^2)(r^2-z^2) \\
+  &= r^6 - r^4(x^2+y^2+z^2) + r^2(x^2y^2 + y^2z^2 + z^2x^2) - x^2y^2z^2 \\
+  &= r^2(x^2y^2 + y^2z^2 + z^2x^2) - x^2y^2z^2.
+\end{align*}
+On the other hand, expanding $r^6 = (x^2 + y^2 + z^2)^3$ gives
+\begin{align*}
+  r^6 - x^6 - y^6 - z^6 &= 3\bigl(x^4(y^2+z^2) + y^4(z^2+x^2) + z^4(x^2+y^2)\bigr) + 6x^2y^2z^2 \\
+  &= 3\bigl((x^2+y^2+z^2)(x^2y^2+y^2z^2+z^2x^2) - 3x^2y^2z^2\bigr) + 6x^2y^2z^2 \\
+  &= 3r^2(x^2y^2+y^2z^2+z^2x^2) - 3x^2y^2z^2 = 12|\Phi_6|^2,
+\end{align*}
+which proves~(iii). Statement~(iv) follows immediately because the six linear factors of $\Phi_6(u,v) = uv(u-v)(u+v)(u-iv)(u+iv)$ vanish precisely at the six stabilizer states $\mathcal{S}_1$.
+\end{proof}
+
+\begin{theorem}[Invariant-theoretic decomposition, exact CP ceilings for $6 \le n \le 9$, and $n=10$ break]
+\label{thm:invariant}
+For every integer $n \ge 6$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item The orthogonal complement $\mathcal{V}_n = (\mathcal{S}_{\mathrm{stab}}^{(n)})^\perp \cap \Sym^n(\mathbb{C}^2)$ has dimension $n-5$ and corresponds under $\Sym^n(\mathbb{C}^2) \cong \mathbb{C}[u,v]_n$ to the principal ideal $\Phi_6 \cdot \mathbb{C}[u,v]_{n-6}$, with basis $b_j^{(n)}(u,v) = \Phi_6(u,v) u^{n-6-j} v^j$ for $0 \le j \le n-6$.
+  \item For $n \in \{6, 7, 8, 9\}$, the Gram matrix $G_n = \bigl[\langle b_j^{(n)}, b_k^{(n)} \rangle_n\bigr]_{0 \le j,k \le n-6}$ is strictly diagonal, with exact inverses
+  \begin{equation}
+    G_6^{-1} = 3, \quad
+    G_7^{-1} = \frac{21}{4}\operatorname{diag}(1,1), \quad
+    G_8^{-1} = 7\operatorname{diag}(1,2,1), \quad
+    G_9^{-1} = \frac{42}{5}\operatorname{diag}(1,3,3,1).
+  \end{equation}
+  Consequently, for every $n \in \{6,7,8,9\}$ and every pure single-qubit state $\psi$,
+  \begin{equation}
+    \label{eq:cp-ceilings}
+    \bra{\psi}^{\otimes n} \Pi_{\mathcal{V}_n} \ket{\psi}^{\otimes n} = c_n^{\CP} m_3(\psi),
+    \qquad
+    \bigl(c_6^{\CP}, c_7^{\CP}, c_8^{\CP}, c_9^{\CP}\bigr) = \Bigl(\frac{1}{2}, \frac{7}{8}, \frac{7}{6}, \frac{7}{5}\Bigr),
+  \end{equation}
+  so every universal CP map annihilating $\mathcal{S}_1$ obeys $p_n^{\CP}(\psi) \le c_n^{\CP} m_3(\psi)$.
+  \item At $n = 10$, the Gram matrix $G_{10}$ acquires its first nonzero off-diagonal coupling, with $(G_{10}^{-1})_{0,4} = (G_{10}^{-1})_{4,0} = \frac{25}{68} \neq 0$, and the ratio $\bra{\psi}^{\otimes 10} \Pi_{\mathcal{V}_{10}} \ket{\psi}^{\otimes 10} / m_3(\psi)$ is strictly non-constant across pure states: it equals $\frac{16231}{10200}$ at $(u,v) = (2,1)/\sqrt{5}$ and $\frac{17485}{11016}$ at $(u,v) = (2,1+i)/\sqrt{6}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) A homogeneous polynomial $P \in \mathbb{C}[u,v]_n$ represents a vector $\ket{P^*}$ orthogonal to $\mathcal{S}_{\mathrm{stab}}^{(n)}$ if and only if $P(\sigma) = 0$ at all six projective points of $\mathcal{S}_1$ (equivalently, $\ket{P}$ is orthogonal to $\mathcal{S}_{\mathrm{stab}}^{(n)}$ if and only if $P^*(\sigma) = 0$ on $\mathcal{S}_1$, which coincides with $P(\sigma) = 0$ because $\mathcal{S}_1$ is closed under complex conjugation and $\Phi_6(u,v) = uv(u^4-v^4)$ has real coefficients). By Lemma~\ref{lem:phi6}(iv), these six points are the simple zeros of $\Phi_6(u,v)$, so $P$ vanishes on $\mathcal{S}_1$ if and only if $\Phi_6$ divides $P$ in $\mathbb{C}[u,v]$. Thus $\mathcal{V}_n \cong \Phi_6 \cdot \mathbb{C}[u,v]_{n-6}$, which has basis $\{b_j^{(n)}\}_{j=0}^{n-6}$ and dimension $n-5$.
+
+(b) Expand $b_j^{(n)}(u,v) = u^{n-1-j} v^{j+1} - u^{n-5-j} v^{j+5}$. By~\eqref{eq:fock-ip}, the Gram entry $\langle b_j^{(n)}, b_k^{(n)} \rangle_n$ is
+\begin{equation}
+  \label{eq:gram-entry}
+  (G_n)_{j,k} = \delta_{j,k}\left(\frac{1}{\binom{n}{j+1}} + \frac{1}{\binom{n}{j+5}}\right)
+  - \delta_{j+4,k}\frac{1}{\binom{n}{k+1}} - \delta_{k+4,j}\frac{1}{\binom{n}{j+1}}.
+\end{equation}
+Since $0 \le j,k \le n-6$, we have $|j - k| \le n-6$. Whenever $n \le 9$, $|j-k| \le 3 < 4$, so the off-diagonal terms $\delta_{j+4,k}$ and $\delta_{k+4,j}$ vanish identically and $G_n$ is strictly diagonal. Evaluating the diagonal entries explicitly gives:
+\begin{itemize}[leftmargin=1.8em]
+  \item $n=6$: $(G_6)_{0,0} = \binom{6}{1}^{-1} + \binom{6}{5}^{-1} = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}$, so $G_6^{-1} = 3$.
+  \item $n=7$: $(G_7)_{0,0} = (G_7)_{1,1} = \frac{1}{7} + \frac{1}{21} = \frac{4}{21}$, so $G_7^{-1} = \frac{21}{4}\operatorname{diag}(1,1)$.
+  \item $n=8$: $(G_8)_{0,0} = (G_8)_{2,2} = \frac{1}{8} + \frac{1}{56} = \frac{1}{7}$ and $(G_8)_{1,1} = \frac{1}{28} + \frac{1}{28} = \frac{1}{14}$, so $G_8^{-1} = 7\operatorname{diag}(1,2,1)$.
+  \item $n=9$: $(G_9)_{0,0} = (G_9)_{3,3} = \frac{1}{9} + \frac{1}{126} = \frac{5}{42}$ and $(G_9)_{1,1} = (G_9)_{2,2} = \frac{1}{36} + \frac{1}{84} = \frac{5}{126}$, so $G_9^{-1} = \frac{42}{5}\operatorname{diag}(1,3,3,1)$.
+\end{itemize}
+In all four cases $(G_n^{-1})_{j,j} = \alpha_n \binom{n-6}{j}$ with $(\alpha_6, \alpha_7, \alpha_8, \alpha_9) = (3, \frac{21}{4}, 7, \frac{42}{5})$. Because $\Pi_{\mathcal{V}_n}$ has reproducing kernel $\sum_{j,k} (G_n^{-1})_{j,k} \overline{b_j^{(n)}(u,v)} b_k^{(n)}(u,v)$, diagonality with binomial weights immediately yields
+\begin{align}
+  \bra{\psi}^{\otimes n} \Pi_{\mathcal{V}_n} \ket{\psi}^{\otimes n}
+  &= \alpha_n |\Phi_6(u,v)|^2 \sum_{j=0}^{n-6} \binom{n-6}{j} (|u|^2)^{n-6-j} (|v|^2)^j \nonumber \\
+  &= \alpha_n |\Phi_6(u,v)|^2 (|u|^2+|v|^2)^{n-6}
+  = \frac{\alpha_n}{6} m_3(\psi),
+\end{align}
+using $m_3(\psi) = 6|\Phi_6(u,v)|^2$ from Lemma~\ref{lem:phi6}(iii) on $|u|^2+|v|^2=1$. Dividing $\alpha_n$ by $6$ gives $(\frac{1}{2}, \frac{7}{8}, \frac{7}{6}, \frac{7}{5})$, and~\eqref{eq:cp-bound} yields the CP ceiling.
+
+(c) For $n=10$, $n-6=4$, so $(j,k)=(0,4)$ satisfies $j+4=k$. By~\eqref{eq:gram-entry}, $(G_{10})_{0,0} = (G_{10})_{4,4} = \frac{1}{10} + \frac{1}{252} = \frac{131}{1260}$ and $(G_{10})_{0,4} = (G_{10})_{4,0} = -\frac{1}{\binom{10}{5}} = -\frac{1}{252}$, while $j \in \{1,2,3\}$ remain decoupled with $(G_{10})_{1,1} = (G_{10})_{3,3} = \frac{1}{45} + \frac{1}{210} = \frac{17}{630}$ and $(G_{10})_{2,2} = \frac{1}{120} + \frac{1}{120} = \frac{1}{60}$. Inverting the $2 \times 2$ $(0,4)$-block yields
+\begin{equation}
+  (G_{10}^{-1})_{0,0} = (G_{10}^{-1})_{4,4} = \frac{3275}{340} = \frac{655}{68}, \qquad
+  (G_{10}^{-1})_{0,4} = (G_{10}^{-1})_{4,0} = \frac{25}{68} \neq 0,
+\end{equation}
+together with the decoupled diagonal entries $(G_{10}^{-1})_{1,1} = (G_{10}^{-1})_{3,3} = \frac{630}{17}$ and $(G_{10}^{-1})_{2,2} = 60$.
+Evaluating $K_{\mathcal{V}_{10}}(\psi,\psi) / m_3(\psi) = \frac{1}{6r^4}\sum_{j,k} (G_{10}^{-1})_{j,k} \bar{u}^{4-j}\bar{v}^j u^{4-k} v^k$ at $(u,v) = (2,1)$ ($r=5$) and $(u,v) = (2, 1+i)$ ($r=6$) gives exact rational values $\frac{16231}{10200} \neq \frac{17485}{11016}$ (exact difference $\frac{139}{34425} > 0$).
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:invariant} provides a transparent invariant-theoretic explanation of why Rizzo and Leone's universality proportionality to $m_3(\psi)$ holds precisely for $6 \le n \le 9$ and fails at $n=10$: the exponents of $\Phi_6(u,v) = uv(u^4-v^4)$ are separated by $4$, so $\Phi_6 \cdot \Sym^{n-6}(\mathbb{C}^2)$ has zero monomial overlap precisely while $\deg \Sym^{n-6} = n-6 < 4$. At $n=8$, the three-dimensional space $\mathcal{V}_8 = \Phi_6 \cdot \Sym^2(\mathbb{C}^2)$ splits naturally along the three quadratic covariants $A = u^2+v^2$, $B = u^2-v^2$, $C = 2uv$, which align exactly with the three nontrivial global parity sectors of $(X^{\otimes 8}, Z^{\otimes 8})$.
+\end{remark}
+
+\section{Explicit 0-Ancilla, 4-Measurement Adaptive Stabilizer Protocol Refuting the \texorpdfstring{$2/3$}{2/3} Conjecture}
+\label{sec:stab}
+
+We now construct an explicit ancilla-free, catalyst-free adaptive stabilizer protocol $\Lambda_{\mathrm{stab}} \in \mathcal{U}_8$ directly in the $8$-qubit computational basis (qubits indexed $0, 1, \dots, 7$) and prove that it achieves $p_{\Lambda_{\mathrm{stab}}}(\psi) = m_3(\psi)$ identically for every pure single-qubit state $\ket{\psi}$.
+
+\subsection{Protocol Specification}
+
+Consider the seven $8$-qubit Hermitian Pauli operators listed in Table~\ref{tab:paulis}. Every pair among these seven operators commutes (their supports overlap on an even number of anticommuting positions), and the last three satisfy the exact algebraic identity $Z_1 Z_2 = Z_3$.
+
+\begin{table}[ht]
+\centering
+\caption{The seven mutually commuting $8$-qubit Pauli operators used in $\Lambda_{\mathrm{stab}}$ (Theorem~\ref{thm:stab}) and $\Lambda_{\CSP}$ (Theorem~\ref{thm:ksp}), with $Z_1 Z_2 = Z_3$.}
+\label{tab:paulis}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & $8$-qubit Pauli string (qubits $0,\dots,7$) & Role in protocol \\
+\midrule
+$X^{\otimes 8}$ & $X X X X X X X X$ & Step 1: global $X$-parity sector \\
+$Z^{\otimes 8}$ & $Z Z Z Z Z Z Z Z$ & Step 1: global $Z$-parity sector \\
+$Q$             & $Z X Z X Z X Z X$ & Step 3: adaptive branch split \\
+$M_0$           & $I I Z Z Z Z I I$ & Step 4 ($Q=+1$): accept both $\pm 1$ \\
+$Z_1$           & $I I Y Y Y Y I I$ & Step 4 ($Q=-1$): $\Lambda_{\mathrm{stab}}$ accepts $-1$; $\Lambda_{\CSP}$ Kraus $1$ \\
+$Z_2$           & $Y Y I I Y Y I I$ & Step 4 ($Q=-1$): $\Lambda_{\CSP}$ Kraus $2$ \\
+$Z_3$           & $Y Y Y Y I I I I$ & Step 4 ($Q=-1$): $\Lambda_{\CSP}$ Kraus $3$ ($Z_3 = Z_1 Z_2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{definition}[Adaptive stabilizer protocol $\Lambda_{\mathrm{stab}} \in \mathcal{U}_8$]
+\label{def:lambda-stab}
+Given an arbitrary $8$-qubit input state $\ket{\psi}^{\otimes 8}$ on qubits $0,\dots,7$ with zero ancillas:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Global parity measurement:} Measure $X^{\otimes 8}$ and $Z^{\otimes 8}$, obtaining $(s_X, s_Z) \in \{+1,-1\}^2$.
+    \begin{itemize}[leftmargin=1.4em]
+      \item If $(s_X, s_Z) = (+1, +1)$ (sector $S_{00}$), \emph{reject}.
+      \item Otherwise, the state lies in one of the three nontrivial parity sectors $S_{11} = (-1,-1)$, $S_{01} = (+1,-1)$, or $S_{10} = (-1,+1)$.
+    \end{itemize}
+  \item \textbf{Transversal Clifford alignment:} Apply the single-qubit transversal Clifford unitary
+    \begin{equation}
+      U_{11} \coloneqq I^{\otimes 8}, \qquad
+      U_{01} \coloneqq (S^\dagger)^{\otimes 8}, \qquad
+      U_{10} \coloneqq (H S H)^{\otimes 8},
+    \end{equation}
+    according to the observed sector $S \in \{S_{11}, S_{01}, S_{10}\}$.
+  \item \textbf{Adaptive split measurement:} Measure $Q = Z_0 X_1 Z_2 X_3 Z_4 X_5 Z_6 X_7$, obtaining $s_Q \in \{+1,-1\}$.
+  \item \textbf{Final commuting Pauli measurement and Clifford decoding:}
+    \begin{itemize}[leftmargin=1.4em]
+      \item \emph{If $s_Q = +1$:} Measure $M_0 = I^{\otimes 2} Z^{\otimes 4} I^{\otimes 2}$. \textbf{Accept both outcomes:}
+        \begin{itemize}[leftmargin=1.2em]
+          \item Outcome $M_0 = +1$ (branch $B_1$): apply $C_{\mathrm{dec},1} B_4$, outputting $\ket{\CCZ}$ on qubits $(4,3,6)$ and $\ket{0}^{\otimes 5}$ on $(0,1,2,5,7)$.
+          \item Outcome $M_0 = -1$ (branch $B_2$): apply $C_{\mathrm{dec},2} B_4$, outputting $\ket{\CCZ}$ on qubits $(6,1,4)$ and $\ket{0}^{\otimes 5}$ on $(0,2,3,5,7)$.
+        \end{itemize}
+      \item \emph{If $s_Q = -1$:} Measure $Z_1 = I^{\otimes 2} Y^{\otimes 4} I^{\otimes 2}$.
+        \begin{itemize}[leftmargin=1.2em]
+          \item Outcome $Z_1 = -1$ (branch $B_3$): apply $C_{\mathrm{dec},3} B_4$, outputting $\ket{\CCZ}$ on qubits $(2,4,3)$ and $\ket{0}^{\otimes 5}$ on $(0,1,5,6,7)$.
+          \item Outcome $Z_1 = +1$: \emph{reject}.
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+Here $B_4 \coloneqq \bigl((H \otimes I)\CNOT_{0 \to 1}\bigr)^{\otimes 4}$ is the transversal Bell-pair decoder acting on pairs $(0,1),(2,3),(4,5),(6,7)$, and the explicit short Clifford decoders $C_{\mathrm{dec},1}, C_{\mathrm{dec},2}, C_{\mathrm{dec},3}$ (plus $C_{\mathrm{dec},4}, C_{\mathrm{dec},5}$ used in Section~\ref{sec:ksp}) are specified gate-by-gate in Table~\ref{tab:decoders}. (Optionally, a final qubit permutation moves the three $\ket{\CCZ}$ qubits to $(0,1,2)$ and discards the five $\ket{0}$ qubits.)
+\end{definition}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit Clifford decoders $C_{\mathrm{dec},r}$ applied after $B_4 = ((H \otimes I)\CNOT_{0\to 1})^{\otimes 4}$, listed left-to-right in circuit order. Here $\CNOT_{a,b,c \to d}$ abbreviates $\CNOT_{a\to d}\CNOT_{b\to d}\CNOT_{c\to d}$ and $\mathrm{SWAP}_{\mathrm{pair}}(p,q)$ swaps qubit pair $p$ with qubit pair $q$.}
+\label{tab:decoders}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{8.4cm}c@{}}
+\toprule
+Branch & Projector & Gate sequence for $C_{\mathrm{dec},r}$ (left-to-right) & $\ket{\CCZ}$ qubits \\
+\midrule
+$B_1$ & $\Pi_{Q=+1}\Pi_{M_0=+1}$ & $\CNOT_{3\to 5}$, $\CNOT_{1\to 7}$, $X_7$, $\CNOT_{2,4,6\to 0}$, $X_0$, $\CNOT_{2\to 4}$, $H_2$, $\CNOT_{1\to 3,6}$, $H_1$, $H_6$ & $(4,3,6)$ \\
+$B_2$ & $\Pi_{Q=+1}\Pi_{M_0=-1}$ & $\CNOT_{3\to 5}$, $X_5$, $\CNOT_{1\to 7}$, $\CNOT_{0,4,6\to 2}$, $X_2$, $\CNOT_{0\to 6}$, $H_0$, $\CNOT_{3\to 1,4}$, $H_3$, $H_4$ & $(6,1,4)$ \\
+$B_3$ & $\Pi_{Q=-1}\Pi_{Z_1=-1}$ & $\CNOT_{0,2,4\to 6}$, $X_6$, $\CNOT_{1,3,5\to 7}$, $X_7$, $\CNOT_{2,3,4\to 5}$, $X_5$, $\CNOT_{0\to 1,2,3,4}$, $Z_0$, $H_0$, $S_2^\dagger$, $S_4^\dagger$, $\CNOT_{1\to 2,4}$, $H_1$, $S_2$, $S_4$, $\CNOT_{3\to 2,4}$, $H_3$ & $(2,4,3)$ \\
+$B_4$ & $\Pi_{Q=-1}\Pi_{Z_2=-1}$ & $\mathrm{SWAP}_{\mathrm{pair}}((0,1),(2,3))$, then $C_{\mathrm{dec},3}$ & $(2,4,3)$ \\
+$B_5$ & $\Pi_{Q=-1}\Pi_{Z_3=-1}$ & $\mathrm{SWAP}_{\mathrm{pair}}((2,3),(4,5))$, then $\mathrm{SWAP}_{\mathrm{pair}}((0,1),(2,3))$, then $C_{\mathrm{dec},3}$ & $(2,4,3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Algebraic Proof of Universality and Refutation}
+
+\begin{theorem}[Explicit refutation of QIQCOP \texttt{op\_bc61eaba5c332fec}]
+\label{thm:stab}
+The adaptive stabilizer protocol $\Lambda_{\mathrm{stab}}$ of Definition~\ref{def:lambda-stab} belongs to $\mathcal{U}_8$ (using $0$ ancillas, $0$ catalysts, and $4$ mutually commuting Pauli measurements per branch in the $U_S$-aligned frame; equivalently, the conjugated branch operators $U_S^\dagger Q U_S$, $U_S^\dagger M_0 U_S$, and $U_S^\dagger Z_1 U_S$ also commute with $X^{\otimes 8}$ and $Z^{\otimes 8}$), defines a valid CPTP quantum instrument on $\mathcal{H}_8$ with $9$ accepted leaves and $4$ rejected leaves, maps every pure input $\ket{\psi}^{\otimes 8}$ on every accepted leaf to an exact (subnormalized) copy of $\ket{\CCZ} \otimes \ket{0}^{\otimes 5}$, and achieves total acceptance probability
+\begin{equation}
+  p_{\Lambda_{\mathrm{stab}}}(\psi) = m_3(\psi)
+\end{equation}
+identically for every pure single-qubit state $\ket{\psi}$. Consequently, $p_8^*(\psi) \ge m_3(\psi) = \frac{3}{2}\bigl(\frac{2}{3} m_3(\psi)\bigr)$, refuting the conjecture $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ by $+50\%$ for every non-stabilizer pure qubit state $\psi$, and narrowing the eight-copy stabilizer window to $m_3(\psi) \le p_8^*(\psi) \le \frac{7}{6} m_3(\psi)$.
+\end{theorem}
+
+\begin{proof}
+We verify CPTP completeness, exact universal decoding across all nine Dicke basis vectors, and the closed-form acceptance probability.
+
+\emph{Step 1: CPTP completeness.}
+Write $\Pi_P^{\pm} \coloneqq \frac{I \pm P}{2}$ for any Hermitian involution $P^2 = I$. Since $X^{\otimes 8}$ and $Z^{\otimes 8}$ commute, the four global parity projectors $\Pi_{S_{ab}} = \Pi_{X^{\otimes 8}}^{(-1)^a} \Pi_{Z^{\otimes 8}}^{(-1)^b}$ ($a,b \in \{0,1\}$) are mutually orthogonal and sum to $I_{256}$. Within each nontrivial sector $S \in \{S_{11}, S_{01}, S_{10}\}$, the unitary $U_S$ satisfies $U_S^\dagger U_S = I_{256}$, and the three accepted branch projectors plus one rejected branch projector sum to
+\begin{align}
+  \Pi_Q^+ \Pi_{M_0}^+ + \Pi_Q^+ \Pi_{M_0}^- + \Pi_Q^- \Pi_{Z_1}^- + \Pi_Q^- \Pi_{Z_1}^+
+  &= \Pi_Q^+ (\Pi_{M_0}^+ + \Pi_{M_0}^-) + \Pi_Q^- (\Pi_{Z_1}^- + \Pi_{Z_1}^+) \nonumber \\
+  &= \Pi_Q^+ + \Pi_Q^- = I_{256}.
+\end{align}
+Because every decoder $C_{\mathrm{dec},r} B_4$ is unitary, the nine accepted Kraus operators
+\begin{equation*}
+  K_{S,r} \coloneqq C_{\mathrm{dec},r} B_4 \Pi_r U_S \Pi_S, \qquad S \in \{S_{11}, S_{01}, S_{10}\},\ r \in \{1,2,3\},
+\end{equation*}
+together with the four rejected Kraus operators $\Pi_{S_{00}}$ and $\Pi_Q^- \Pi_{Z_1}^+ U_S \Pi_S$, satisfy $\sum K^\dagger K = I_{256}$ identically on $\mathcal{H}_8$.
+
+\emph{Step 2: Sector reduction to the two-dimensional basis $\{\ket{e_1}, \ket{e_3}\}$.}
+Define the two unnormalized vectors in $S_{11}$:
+\begin{equation}
+  \ket{e_1} \coloneqq \ket{uD_1^{(8)}} - \ket{uD_7^{(8)}}, \qquad
+  \ket{e_3} \coloneqq \ket{uD_3^{(8)}} - \ket{uD_5^{(8)}},
+\end{equation}
+with $\|\ket{e_1}\|^2 = 16$ and $\|\ket{e_3}\|^2 = 112$. Computing the aligned sector projections $U_S \Pi_S \ket{uD_k^{(8)}}$ directly on all nine Dicke vectors $k = 0, \dots, 8$ gives, for every pure qubit $\ket{\psi} = u\ket{0} + v\ket{1}$:
+\begin{align}
+  U_{11} \Pi_{S_{11}} \ket{\psi}^{\otimes 8} &= \frac{1}{2}(u^7 v - u v^7)\ket{e_1} + \frac{1}{2}(u^5 v^3 - u^3 v^5)\ket{e_3}, \label{eq:sec-S11} \\
+  U_{01} \Pi_{S_{01}} \ket{\psi}^{\otimes 8} &= \frac{-i}{2}(u^7 v + u v^7)\ket{e_1} + \frac{i}{2}(u^5 v^3 + u^3 v^5)\ket{e_3}, \label{eq:sec-S01} \\
+  U_{10} \Pi_{S_{10}} \ket{\psi}^{\otimes 8} &= \frac{i}{16}\bigl(-u^8 + 14 u^6 v^2 - 14 u^2 v^6 + v^8\bigr)\ket{e_1} \nonumber \\
+  &\quad + \frac{i}{16}\bigl(u^8 + 2 u^6 v^2 - 2 u^2 v^6 - v^8\bigr)\ket{e_3}. \label{eq:sec-S10}
+\end{align}
+Notice the remarkable identity shared by the sums of the two scalar coefficients in~\eqref{eq:sec-S11}--\eqref{eq:sec-S10}:
+\begin{align}
+  \frac{1}{2}(u^7 v - u v^7) + \frac{1}{2}(u^5 v^3 - u^3 v^5) &= \frac{1}{2}(u^2 + v^2) uv(u^4 - v^4) = \frac{1}{2} A(u,v)\Phi_6(u,v), \label{eq:sum-S11} \\
+  \frac{-i}{2}(u^7 v + u v^7) + \frac{i}{2}(u^5 v^3 + u^3 v^5) &= \frac{-i}{2}(u^2 - v^2) uv(u^4 - v^4) = \frac{-i}{2} B(u,v)\Phi_6(u,v), \label{eq:sum-S01} \\
+  \frac{i}{16}\bigl(16 u^6 v^2 - 16 u^2 v^6\bigr) &= i u^2 v^2 (u^4 - v^4) = \frac{i}{2} C(u,v)\Phi_6(u,v). \label{eq:sum-S10}
+\end{align}
+Every sector projection lies in $\spanop\{\ket{e_1}, \ket{e_3}\}$, and the component along the stabilizer vector $\ket{w_{\mathrm{bad}}} \propto \ket{e_1} - \ket{e_3} \propto \Pi_{S_{11}}\ket{+i}^{\otimes 8}$ is precisely the difference of the two coefficients.
+
+\emph{Step 3: Exact decoding on $\{\ket{e_1}, \ket{e_3}\}$.}
+Direct evaluation of the five branch operators $C_{\mathrm{dec},r} B_4 \Pi_r$ ($r \in \{1,2,3,4,5\}$, where $\Pi_1 = \Pi_Q^+ \Pi_{M_0}^+$, $\Pi_2 = \Pi_Q^+ \Pi_{M_0}^-$, and $\Pi_{2+j} = \Pi_Q^- \Pi_{Z_j}^-$ for $j=1,2,3$) yields the \emph{identical} unnormalized output on both basis vectors:
+\begin{equation}
+  \label{eq:decode-e1-e3}
+  C_{\mathrm{dec},r} B_4 \Pi_r \ket{e_1} = C_{\mathrm{dec},r} B_4 \Pi_r \ket{e_3} = 2 \ket{\CCZ}_{T_r} \otimes \ket{0}^{\otimes 5}_{T_r^c},
+\end{equation}
+where $T_1 = (4,3,6)$, $T_2 = (6,1,4)$, and $T_3 = T_4 = T_5 = (2,4,3)$ (verified symbolically over $\Zring$ in Lean~4, \path{CCZConc.decode_B1_on_e1} through \path{decode_B5_on_e3}). In particular, every branch automatically annihilates $\ket{e_1} - \ket{e_3}$ (hence annihilates all six stabilizer states $\mathcal{S}_1$).
+
+\emph{Step 4: Closed-form universal probability.}
+Combining~\eqref{eq:sec-S11}--\eqref{eq:decode-e1-e3} by linearity, the factors $\frac{1}{2}$ and $2$ cancel identically on every accepted leaf $(S, r)$ ($r \in \{1,2,3\}$):
+\begin{equation}
+  \label{eq:branch-out}
+  K_{S,r} \ket{\psi}^{\otimes 8} = \sigma_S(u,v)\, \Phi_6(u,v)\, \ket{\CCZ}_{T_r} \otimes \ket{0}^{\otimes 5}_{T_r^c},
+\end{equation}
+where $\sigma_{S_{11}} = A(u,v)$, $\sigma_{S_{01}} = -i B(u,v)$, and $\sigma_{S_{10}} = i C(u,v)$. Summing the squared norms of all $9$ accepted leaves ($3$ sectors $\times$ $3$ branches) and applying Lemma~\ref{lem:phi6}(ii)--(iii) on $|u|^2 + |v|^2 = 1$ gives
+\begin{equation}
+  p_{\Lambda_{\mathrm{stab}}}(\psi) = 3\bigl(|A|^2 + |B|^2 + |C|^2\bigr) |\Phi_6(u,v)|^2 = 3 \cdot 2 |\Phi_6(u,v)|^2 = 6|\Phi_6(u,v)|^2 = m_3(\psi),
+\end{equation}
+completing the proof.
+\end{proof}
+
+\section{Exact Saturation of the Universal CP Ceiling by a Kraus-Stabilizer-Preserving Instrument}
+\label{sec:ksp}
+
+Why did $\Lambda_{\mathrm{stab}}$ achieve $m_3(\psi)$ rather than the universal CP ceiling $\frac{7}{6} m_3(\psi)$ of Theorem~\ref{thm:invariant}? Look closely at the squared-norm accounting on the unique magic vector
+\begin{equation}
+  \label{eq:v11-def}
+  \ket{v_{11}} \coloneqq \frac{1}{8}\bigl(7\ket{e_1} + \ket{e_3}\bigr) \in \spanop\{\ket{e_1}, \ket{e_3}\} \cap \{\ket{e_1} - \ket{e_3}\}^\perp.
+\end{equation}
+Since $\braket{e_1}{e_3} = 0$, $\|\ket{e_1}\|^2 = 16$, and $\|\ket{e_3}\|^2 = 112$, we have $\braket{v_{11}}{e_1 - e_3} = \frac{1}{8}(7 \cdot 16 - 112) = 0$ and $\|\ket{v_{11}}\|^2 = \frac{1}{64}(49 \cdot 16 + 112) = 14$. On $\ket{v_{11}}$, the $Q=+1$ branches $B_1$ and $B_2$ each capture norm-squared $\frac{1}{64}(7\cdot 2 + 2)^2 = 4$, accounting for $8$ of $14$ with \emph{zero loss} (since $\|\Pi_Q^+ \ket{v_{11}}\|^2 = 8$). The remaining norm-squared $6$ resides in the $Q=-1$ subspace. Measuring $Z_1$ in $\Lambda_{\mathrm{stab}}$ captures only $4$ of those $6$ (fraction $2/3$), discarding $2$ into the rejected $Z_1 = +1$ branch.
+
+However, the three commuting Paulis $Z_1, Z_2, Z_3$ of Table~\ref{tab:paulis} (named $Z_j$ because after Bell decoding $B_4$ they become pure $Z$-type pair-parity operators; in the original computational basis they are weight-$4$ $Y$-strings) satisfy $Z_1 Z_2 = Z_3$, and each projector $\Pi_Q^- \Pi_{Z_j}^-$ ($j=1,2,3$) decodes directly to $\ket{\CCZ}\otimes\ket{0}^{\otimes 5}$ via $C_{\mathrm{dec},2+j} B_4$ by~\eqref{eq:decode-e1-e3}. Replacing the single projective measurement of $Z_1$ on $Q=-1$ by a four-Kraus POVM instrument resolves the entire $Q=-1$ branch with zero loss and saturates the universal CP ceiling.
+
+\begin{definition}[Completely Kraus-stabilizer-preserving instrument $\Lambda_{\CSP}$]
+\label{def:lambda-csp}
+Modify Step~4 ($s_Q = -1$) of Definition~\ref{def:lambda-stab} as follows: instead of measuring $Z_1$, apply the four-outcome quantum instrument $\{K_1^{\mathrm{sub}}, K_2^{\mathrm{sub}}, K_3^{\mathrm{sub}}, K_{\mathrm{fail}}^{\mathrm{sub}}\}$ defined by
+\begin{equation}
+  \label{eq:ksp-kraus}
+  K_j^{\mathrm{sub}} \coloneqq \frac{1}{\sqrt{2}} C_{\mathrm{dec},2+j} B_4 \Pi_{Z_j}^- \quad (j \in \{1,2,3\}), \qquad
+  K_{\mathrm{fail}}^{\mathrm{sub}} \coloneqq \Pi_{Z_1}^+ \Pi_{Z_2}^+,
+\end{equation}
+accepting on outcomes $j \in \{1,2,3\}$ (branches $B_3, B_4, B_5$) and rejecting on $K_{\mathrm{fail}}^{\mathrm{sub}}$. Keep Steps~1, 2, 3, and the $s_Q = +1$ branch ($B_1, B_2$) unchanged.
+\end{definition}
+
+Recall the relevant stabilizer-preserving operation classes~\cite{seddon2019quantifying,wang2019quantifying,heimendahl2022axiomatic}: a quantum instrument $\mathcal{E}(\rho) = \sum_\alpha K_\alpha \rho K_\alpha^\dagger$ is \emph{Kraus-stabilizer-preserving} ($\KSP$) if each individual Kraus operator $K_\alpha$ maps every pure stabilizer state to a (possibly zero or subnormalized) stabilizer state; it is \emph{completely stabilizer-preserving} ($\CSP$) if $(\mathcal{E} \otimes \mathrm{id}_k)$ preserves the stabilizer polytope for every ancilla size $k \ge 0$; and it is \emph{completely Kraus-stabilizer-preserving} ($\mathrm{CKSP}$) if $(K_\alpha \otimes I_k)$ maps every $(n+k)$-qubit pure stabilizer state to a scalar multiple of a stabilizer state for every $k \ge 0$. Note that plain $\KSP$ does \emph{not} imply $\CSP$ in general (for instance, $K_1 = \ketbra{0}{T}$ and $K_2 = \ketbra{1}{T^\perp}$ map every single-qubit state to a stabilizer state, yet $(K_1 \otimes I)\ket{\Phi^+} \propto \ket{0}\otimes\ket{\bar{T}}$ is non-stabilizer); by contrast, $\mathrm{CKSP} \subset \KSP \cap \CSP$ holds identically.
+
+\begin{theorem}[Exact CKSP/KSP/CSP saturation of the universal eight-copy CP ceiling]
+\label{thm:ksp}
+The instrument $\Lambda_{\CSP}$ of Definition~\ref{def:lambda-csp} is a valid CPTP quantum instrument on $\mathcal{H}_8$ with $15$ accepted Kraus operators and $4$ rejected Kraus operators. Moreover:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Every Kraus operator of $\Lambda_{\CSP}$ is a scalar multiple of a Clifford unitary times a Pauli stabilizer projector; since this operator form is stable under tensoring with $I_k$ for every $k \ge 0$, $\Lambda_{\CSP}$ is completely Kraus-stabilizer-preserving ($\mathrm{CKSP}$), hence both $\KSP$ and $\CSP$.
+  \item Every accepted Kraus operator maps $\ket{\psi}^{\otimes 8}$ to an exact (subnormalized) copy of $\ket{\CCZ} \otimes \ket{0}^{\otimes 5}$ and annihilates all six stabilizer states $\mathcal{S}_1$.
+  \item For every pure single-qubit state $\psi$, the total acceptance probability of $\Lambda_{\CSP}$ saturates the universal CP ceiling $p_8^{\CP}(\psi)$ (over all CP maps annihilating $\mathcal{S}_1^{\otimes 8}$, Theorem~\ref{thm:invariant}) identically:
+  \begin{equation}
+    p_{\Lambda_{\CSP}}(\psi) = \frac{7}{6} m_3(\psi) = p_8^{\CP}(\psi).
+  \end{equation}
+  In particular, over all universal instruments annihilating $\mathcal{S}_1^{\otimes 8}$, $p_8^{\mathrm{CKSP}}(\psi) = p_8^{\KSP}(\psi) = p_8^{\CSP}(\psi) = p_8^{\CP}(\psi) = \frac{7}{6} m_3(\psi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{CPTP completeness on $Q=-1$.} Since $Z_1, Z_2, Z_3$ are mutually commuting Hermitian involutions satisfying $Z_1 Z_2 = Z_3$ and each $C_{\mathrm{dec},2+j} B_4$ is unitary,
+\begin{align}
+  \sum_{j=1}^3 (K_j^{\mathrm{sub}})^\dagger K_j^{\mathrm{sub}} + (K_{\mathrm{fail}}^{\mathrm{sub}})^\dagger K_{\mathrm{fail}}^{\mathrm{sub}}
+  &= \frac{1}{2}\Bigl(\frac{I - Z_1}{2} + \frac{I - Z_2}{2} + \frac{I - Z_1 Z_2}{2}\Bigr) + \frac{I + Z_1}{2}\frac{I + Z_2}{2} \nonumber \\
+  &= \frac{3I - Z_1 - Z_2 - Z_1 Z_2}{4} + \frac{I + Z_1 + Z_2 + Z_1 Z_2}{4} = I_{256}.
+\end{align}
+Combined with Step~1 of Theorem~\ref{thm:stab}, all $15$ accepted Kraus operators ($3$ sectors $\times$ $5$ branches) and $4$ rejected Kraus operators ($\Pi_{S_{00}}$ and $\Pi_Q^- K_{\mathrm{fail}}^{\mathrm{sub}} U_S \Pi_S$) satisfy $\sum K^\dagger K = I_{256}$ identically on $\mathcal{H}_8$.
+
+\emph{Part (a).} Each accepted or rejected Kraus operator has the form $c \cdot C \Pi_G U_S \Pi_S$ (or $\Pi_{S_{00}}$), where $c \in \{1, 1/\sqrt{2}\}$, $C$ and $U_S$ are Clifford unitaries, and $\Pi_G, \Pi_S$ are Pauli stabilizer projectors. For any ancilla size $k \ge 0$, $(C \otimes I_k)$ and $(U_S \otimes I_k)$ remain Clifford unitaries and $(\Pi_G \otimes I_k), (\Pi_S \otimes I_k)$ remain Pauli stabilizer projectors, so every $(K_\alpha \otimes I_k)$ maps $(8+k)$-qubit pure stabilizer states to (possibly zero or subnormalized) pure stabilizer states. Hence $\Lambda_{\CSP}$ is $\mathrm{CKSP}$, and therefore both $\KSP$ and $\CSP$.
+
+\emph{Parts (b)--(c).} By~\eqref{eq:decode-e1-e3} and~\eqref{eq:branch-out}, within each sector $S \in \{S_{11}, S_{01}, S_{10}\}$ the two $Q=+1$ branches ($B_1, B_2$) each contribute squared norm $|\sigma_S|^2 |\Phi_6|^2$, while the three $Q=-1$ branches ($B_3, B_4, B_5$), scaled by $1/\sqrt{2}$, each contribute $\frac{1}{2}|\sigma_S|^2 |\Phi_6|^2$. Summing across the five branches in each sector yields factor $1 + 1 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} = \frac{7}{2}$. Summing over all three sectors and using Lemma~\ref{lem:phi6}(ii)--(iii) gives
+\begin{equation}
+  p_{\Lambda_{\CSP}}(\psi) = \frac{7}{2}\bigl(|A|^2 + |B|^2 + |C|^2\bigr) |\Phi_6(u,v)|^2 = \frac{7}{2} \cdot 2 |\Phi_6(u,v)|^2 = 7|\Phi_6(u,v)|^2 = \frac{7}{6} m_3(\psi).
+\end{equation}
+Because $\Lambda_{\CSP} \in \mathrm{CKSP} \subset \KSP \cap \CSP$ and every $\KSP$ or $\CSP$ instrument is $\CP$, sandwiching each class between $p_{\Lambda_{\CSP}}(\psi)$ and the universal CP ceiling $p_8^{\CP}(\psi) \le \frac{7}{6} m_3(\psi)$ of Theorem~\ref{thm:invariant}(b) proves $p_8^{\mathrm{CKSP}}(\psi) = p_8^{\KSP}(\psi) = p_8^{\CSP}(\psi) = p_8^{\CP}(\psi) = \frac{7}{6} m_3(\psi)$ identically.
+\end{proof}
+
+\begin{remark}[Why $\Lambda_{\CSP}$ is not a standard stabilizer protocol]
+Although every Kraus operator $K_j^{\mathrm{sub}}$ in~\eqref{eq:ksp-kraus} is a scaled Pauli projector, the three non-orthogonal projectors $\Pi_{Z_1}^-, \Pi_{Z_2}^-, \Pi_{Z_3}^-$ have overlapping supports ($\Pi_{Z_1}^- \Pi_{Z_2}^- \neq 0$, with $\Pi_{Z_1}^- + \Pi_{Z_2}^- + \Pi_{Z_3}^- = 2(I - \Pi_{Z_1}^+ \Pi_{Z_2}^+)$). Realizing this $4$-Kraus POVM via a Naimark dilation cannot be done by a stabilizer protocol on $\ket{\eta_-}$ (even with arbitrary stabilizer ancillas): Theorem~\ref{thm:obstruction} proves rigorously that on the conditioned $4$-qubit residual state $\ket{\eta_-}$, no stabilizer protocol can exceed conversion probability $2/3$, whereas the $4$-Kraus instrument~\eqref{eq:ksp-kraus} achieves probability $1$.
+\end{remark}
+
+\section{Universal Ancilla Elimination and the Exact \texorpdfstring{$2/3$}{2/3} vs \texorpdfstring{$1$}{1} Obstruction on \texorpdfstring{$\ket{\eta_-}$}{|eta->}}
+\label{sec:obstruction}
+
+To analyze the exact obstruction on the conditioned $Q=-1$ residual branch (and lay the groundwork for the full parity-sector optimality theorem in Section~\ref{sec:bellman}), we first eliminate stabilizer ancillas for trivial-stabilizer targets.
+
+\subsection{Universal Ancilla-Elimination Theorem}
+
+\begin{theorem}[Universal ancilla elimination for stabilizer protocols]
+\label{thm:ancilla}
+Let $\mathcal{W} \subset \mathcal{H}_n$ be any subspace (or family of input states), and let $\ket{\tau} \in \mathcal{H}_m$ be a pure target state with $m \le n$ and trivial Pauli stabilizer group (meaning $\bra{\tau} P \ket{\tau} = \pm 1 \implies P = \pm I^{\otimes m}$, which holds in particular for $\ket{\CCZ}$ with $m = 3 \le n$). Suppose an adaptive stabilizer protocol using $k \ge 1$ stabilizer ancillas initialized in $\ket{0}^{\otimes k}$, Clifford unitaries, Pauli measurements, classical feedforward, and discarding converts every $\ket{v} \in \mathcal{W}$ into $\ket{\tau}$ with success probability $p(v)$. Then there exists an ancilla-free adaptive stabilizer protocol on $\mathcal{H}_n$ alone (possibly with classical randomization) that achieves the exact same conversion probability $p(v)$ for every $\ket{v} \in \mathcal{W}$.
+\end{theorem}
+
+\begin{proof}
+By induction on $k$, it suffices to eliminate a single ancilla initialized in $\ket{0}$ on qubit $n+1$ (keeping $m \le n$). By commuting all Clifford unitaries past subsequent Pauli measurements (conjugating each measured Pauli to another Pauli), any adaptive stabilizer protocol on $\mathcal{H}_n \otimes \mathbb{C}^2$ reduces to a decision tree of Pauli measurements $P_{\mathrm{tot}} = P_{\mathrm{data}} \otimes P_{\mathrm{anc}}$ followed by an $(n+1)$-qubit leaf Clifford unitary $C_{\mathcal{L}}$ and partial trace of the $n+1-m$ discarded qubits.
+
+\emph{Step 1: Eliminating ancilla-coupled Pauli measurements.}
+Consider the first measurement in the tree whose ancilla tensor factor $P_{\mathrm{anc}}$ is nontrivial (if $P_{\mathrm{anc}} = I$, the measurement already acts solely on $\mathcal{H}_n$):
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Case 1 ($P_{\mathrm{anc}} = Z$):} Since $Z\ket{0} = \ket{0}$, we have $\frac{I + s\, P_{\mathrm{data}} \otimes Z}{2}(\ket{v} \otimes \ket{0}) = \bigl(\frac{I + s\, P_{\mathrm{data}}}{2}\ket{v}\bigr) \otimes \ket{0}$. Measuring $P_{\mathrm{data}} \otimes Z$ is therefore identical to measuring $P_{\mathrm{data}}$ on $\mathcal{H}_n$ alone while keeping the ancilla unentangled in $\ket{0}$.
+  \item \emph{Case 2 ($P_{\mathrm{anc}} = X$):} For either outcome $s \in \{+1,-1\}$, the unnormalized post-measurement state satisfies
+  \begin{equation}
+    \label{eq:anc-elim}
+    \frac{I + s\, P_{\mathrm{data}} \otimes X}{2}\bigl(\ket{v} \otimes \ket{0}\bigr)
+    = \frac{1}{2}\bigl(\ket{v} \otimes \ket{0} + s\, (P_{\mathrm{data}}\ket{v}) \otimes \ket{1}\bigr)
+    = \frac{1}{\sqrt{2}}\, W_s\bigl(\ket{v} \otimes \ket{0}\bigr),
+  \end{equation}
+  where $W_s \coloneqq C\text{-}P_{\mathrm{data}}\bigl(I^{\otimes n} \otimes Z^{(1-s)/2} H\bigr)$ is a \emph{Clifford unitary} on $\mathcal{H}_n \otimes \mathbb{C}^2$ (as a controlled-Pauli gate times a single-qubit Clifford mapping $\ket{0} \mapsto \frac{1}{\sqrt{2}}(\ket{0} + s\ket{1})$ on the ancilla). Because $P_{\mathrm{data}}$ is unitary, both outcomes $s = \pm 1$ occur with exact state-independent probability $\frac{1}{2}$. Absorbing $W_s$ into the subsequent subtree (conjugating all downstream Pauli measurements and replacing each downstream leaf Clifford $C_{\mathcal{L}}$ by $C_{\mathcal{L}} W_s$) leaves the post-measurement state identical to $\ket{v} \otimes \ket{0}$ for every $\ket{v} \in \mathcal{W}$. Thus this measurement acts as a fair classical coin flip selecting between the $s=+1$ and $s=-1$ subtrees on the unchanged product state $\ket{v} \otimes \ket{0}$.
+  \item \emph{Case 3 ($P_{\mathrm{anc}} = Y$):} Since $S\ket{0} = \ket{0}$ and $S^\dagger Y S = X$, replacing $W_s$ by $(I^{\otimes n} \otimes S) W_s$ reduces Case~3 identically to Case~2.
+\end{itemize}
+By induction on the depth of the decision tree, every Pauli measurement with $P_{\mathrm{anc}} \neq I$ is replaced either by a data-only measurement or by classical randomness, so the ancilla arrives at every accepted leaf $\mathcal{L}$ completely unentangled in $\ket{0}_{n+1}$ alongside a data state $\ket{\phi_{\mathcal{L}}} \in \mathcal{H}_n$.
+
+\emph{Step 2: Decoupling the $(n+1)$-qubit leaf Clifford $C_{\mathcal{L}}$.}
+At any accepted leaf $\mathcal{L}$ with nonzero output on $\mathcal{W}$, the absorbed $(n+1)$-qubit leaf Clifford $C_{\mathcal{L}}$ maps $\ket{\phi_{\mathcal{L}}} \otimes \ket{0}_{n+1} = C_{\mathcal{L}}^\dagger(\ket{\tau}_A \otimes \ket{\chi_{\mathcal{L}}}_B)$, where $A$ is the $m$-qubit output register and $B$ is the $(n+1-m)$-qubit discarded register (with $|B| = n+1-m \ge 1$ since $m \le n$; after a leaf qubit permutation, we may assume without loss of generality that qubit $n+1 \in B$). Consider the Hermitian Pauli $Q \coloneqq C_{\mathcal{L}}(I^{\otimes n} \otimes Z_{n+1})C_{\mathcal{L}}^\dagger = Q_A \otimes Q_B$. Because $I^{\otimes n} \otimes Z_{n+1}$ stabilizes $\ket{\phi_{\mathcal{L}}} \otimes \ket{0}_{n+1}$, we have $Q(\ket{\tau}_A \otimes \ket{\chi_{\mathcal{L}}}_B) = \ket{\tau}_A \otimes \ket{\chi_{\mathcal{L}}}_B$, so $\bra{\tau}Q_A\ket{\tau}\bra{\chi_{\mathcal{L}}}Q_B\ket{\chi_{\mathcal{L}}} = 1$. Since both expectation values lie in $[-1,1]$, $|\bra{\tau}Q_A\ket{\tau}| = 1$. By the trivial-stabilizer hypothesis on $\ket{\tau}$, $Q_A = \pm I_A$, and hence $Q_B$ is a nontrivial Pauli on $B$ (as $Q \neq \pm I^{\otimes (n+1)}$). Choosing a Clifford unitary $D_B$ supported solely on the discarded register $B$ such that $D_B Q_B D_B^\dagger = \pm Z_{n+1}$ (with sign matching $Q_A$ so that $(I_A \otimes D_B) Q (I_A \otimes D_B)^\dagger = I^{\otimes n} \otimes Z_{n+1}$), the modified leaf Clifford $\tilde{C}_{\mathcal{L}} \coloneqq (I_A \otimes D_B) C_{\mathcal{L}}$ produces the exact same reduced output $\ketbra{\tau}{\tau}$ on $A$ (since $D_B$ acts only on the discarded register $B$) and commutes with $I^{\otimes n} \otimes Z_{n+1}$. Consequently $\tilde{C}_{\mathcal{L}}$ is block-diagonal, $\tilde{C}_{\mathcal{L}} = U_0 \otimes \ketbra{0}{0} + U_1 \otimes \ketbra{1}{1}$; for any $n$-qubit Pauli $P$, $\tilde{C}_{\mathcal{L}}(P \otimes I)\tilde{C}_{\mathcal{L}}^\dagger$ commutes with $I^{\otimes n} \otimes Z_{n+1}$ and therefore equals $\tilde{P} \otimes R$ with $\tilde{P}$ an $n$-qubit Pauli and $R \in \{I, Z\}$, whence $U_0 P U_0^\dagger = \tilde{P}$. Thus $U_0 = \tilde{C}_{\mathcal{L}}\vert_{\ket{0}_{n+1}}$ is an $n$-qubit Clifford unitary on $\mathcal{H}_n$ alone achieving the identical output and probability for every $\ket{v} \in \mathcal{W}$.
+\end{proof}
+
+\subsection{The Residual 4-Qubit State \texorpdfstring{$\ket{\eta_-}$}{|eta->} and Exact \texorpdfstring{$2/3$}{2/3} vs \texorpdfstring{$1$}{1} Obstruction}
+
+We now isolate the exact $4$-qubit witness of the $2/3$ versus $1$ separation inside the $Q=-1$ branch of sector $S_{11}$. After applying the Bell-pair decoder $B_4$ to $\ket{v_{11}} = \frac{1}{8}(7\ket{e_1}+\ket{e_3})$ and $\ket{w_{\mathrm{bad}}} = \frac{1}{8}(\ket{e_1}-\ket{e_3})$, the global parity constraints $X^{\otimes 8} = Z^{\otimes 8} = -1$ fix two of the eight qubits (namely $p_3 = 1 \oplus p_0 \oplus p_1 \oplus p_2$ and $q_3 = 1 \oplus q_0 \oplus q_1 \oplus q_2$), leaving a $6$-qubit register in coordinates $(p_0, q_0, p_1, q_1, p_2, q_2) \in \{0,1\}^6$ with exact $\ell^2$-norms $\|\ket{v_{11}}\|^2 = 14$ and $\|\ket{w_{\mathrm{bad}}}\|^2 = 2$. On this $6$-qubit register, the Bell-decoded operator $B_4 Q B_4^\dagger$ acts as $X^{\otimes 6}$ (flipping all six bits). Let $s_i \coloneqq Z_{p_i} Z_{q_i}$ ($i \in \{0,1,2,3\}$, with $s_3 = s_0 s_1 s_2$). Direct evaluation shows that every basis state in the support of $\Pi_Q^- \ket{v_{11}}$ has two pairs with $s_i = +1$ and two pairs with $s_i = -1$, whereas $\Pi_Q^- \ket{w_{\mathrm{bad}}}$ lies entirely in the simultaneous eigenspace $(s_0, s_1, s_2, s_3) = (-1,-1,-1,-1)$. By $S_4$ symmetry permuting the four pairs $(0,1),(2,3),(4,5),(6,7)$, the four expectations $\bra{\Pi_Q^- v_{11}} s_i \ket{\Pi_Q^- v_{11}}$ are equal and sum to $0$ (since $s_0 + s_1 + s_2 + s_3 = 0$ on every basis state in the support of $\Pi_Q^- \ket{v_{11}}$); hence $\bra{\Pi_Q^- v_{11}} s_0 \ket{\Pi_Q^- v_{11}} = 0$ and the outcome $s_0 = +1$ occurs with exact probability $1/2$ on $\Pi_Q^- \ket{v_{11}}$ (and probability $0$ on $\Pi_Q^- \ket{w_{\mathrm{bad}}}$). Meanwhile, the Bell-decoded operators of Theorem~\ref{thm:ksp} act as $Z_1 = s_1 s_2$, $Z_2 = s_0 s_2$, and $Z_3 = s_0 s_1$, whose $-1$ eigenprojectors $\Pi_{Z_j}^-$ vanish on $\Pi_Q^- \ket{w_{\mathrm{bad}}}$ (since $Z_j = +1$ there) while capturing $100\%$ of $\Pi_Q^- \ket{v_{11}}$ under the three-Kraus instrument~\eqref{eq:ksp-kraus}.
+
+Applying the Clifford disentangling gate $\CNOT_{p_0 \to q_0, p_1, q_1, p_2, q_2}$ maps $Q = X^{\otimes 6} \mapsto X_{p_0}$ and $s_0 = Z_{p_0} Z_{q_0} \mapsto Z_{q_0}$. Conditioning $\Pi_Q^- \ket{v_{11}}$ on the single stabilizer outcome $s_0 = Z_{p_0} Z_{q_0} = +1$ therefore fixes $(p_0, q_0)$ in $\ket{-}\ket{0}$ and eliminates the universality constraint $\ket{w_{\mathrm{bad}}}$ simultaneously, yielding the pure $4$-qubit state $\ket{\eta_-}$ on $(p_1, q_1, p_2, q_2) \in \{0,1\}^4$:
+\begin{equation}
+  \label{eq:eta-minus}
+  \ket{\eta_-} = \frac{1}{\sqrt{6}}\bigl(\ket{0001} + \ket{0010} + \ket{0100} + \ket{0110} + \ket{1000} + \ket{1001}\bigr).
+\end{equation}
+Explicitly, $\ket{\eta_-}$ is the uniform superposition over all six ordered pairs $(c_1, c_2)$ of \emph{distinct} two-bit colors from $\{00, 01, 10\}$ (basis indices $\{1, 2, 4, 6, 8, 9\}$), and the restricted commuting triple $(Z_1, Z_2, Z_3)\vert_{s_0=+1} = (Z^{\otimes 4},\, I^{\otimes 2} Z^{\otimes 2},\, Z^{\otimes 2} I^{\otimes 2})$ still satisfies $Z_1 Z_2 = Z_3$, annihilates $K_{\mathrm{fail}}^{\mathrm{sub}}\ket{\eta_-} = 0$, and maps $\ket{\eta_-}$ with total probability $\frac{1}{2}(\frac{2}{3}+\frac{2}{3}+\frac{2}{3}) = 1$ to exact $\ket{\CCZ}$ under the four-Kraus $\mathrm{CKSP}$ instrument ($3$ accepted Kraus operators plus $K_{\mathrm{fail}}^{\mathrm{sub}}$). Yet, as we now prove, \emph{no} single-state stabilizer protocol (even with arbitrary stabilizer ancillas and without any universality constraint) can convert $\ket{\eta_-}$ to $\ket{\CCZ}$ with probability exceeding $2/3$.
+
+\begin{theorem}[Exact $2/3$ vs $1$ obstruction on the residual state $\ket{\eta_-}$]
+\label{thm:obstruction}
+Let $\ket{\eta_-} \in \mathcal{H}_4$ be the $4$-qubit state~\eqref{eq:eta-minus}. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item The absolute Pauli expectation spectrum $\{|\bra{\eta_-} P \ket{\eta_-}| : P \in \{I,X,Y,Z\}^{\otimes 4}\}$ is maximally flat:
+  \begin{equation}
+    \mathrm{Spec}_{\mathcal{P}}(\ket{\eta_-}) = \Bigl\{ 1^1,\ \Bigl(\frac{1}{3}\Bigr)^{135},\ 0^{120} \Bigr\}.
+  \end{equation}
+  \item Every single one of the $255$ nontrivial $4$-qubit Hermitian Pauli measurements $P \in \{I,X,Y,Z\}^{\otimes 4} \setminus \{I^{\otimes 4}\}$ falls into exactly one of two disjoint classes (after Clifford reduction to $3$ qubits):
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{Class I ($135$ Paulis, $|\bra{\eta_-}P\ket{\eta_-}| = \frac{1}{3}$):} The major outcome (probability $\frac{2}{3}$) is Clifford-equivalent to $\ket{\CCZ}$ (Pauli spectrum $\{1^1, (\frac{1}{2})^{28}, 0^{35}\}$), while the minor outcome (probability $\frac{1}{3}$) is a pure $3$-qubit stabilizer state (Pauli spectrum $\{1^8, 0^{56}\}$), hence has zero conversion probability to $\ket{\CCZ}$.
+    \item \textbf{Class II ($120$ Paulis, $\bra{\eta_-}P\ket{\eta_-} = 0$):} Both outcomes (probability $\frac{1}{2}$ each) possess a $3$-qubit Pauli witness $Q$ with $|\langle Q \rangle| = \frac{1}{3} \notin \{0, \frac{1}{2}, 1\}$ (indeed, zero-float verification confirms all $240$ branches carry the full flat Pauli spectrum $\{1^1, (\frac{1}{3})^{63}\}$ matching the $3$-qubit Hoggar fiducial state~\cite{hoggar1998lines,zhu2015mutually}, while Lean~4 certifies the single-Pauli witness for all $120$ Paulis and the full spectrum on the canonical representative). Because $|\langle Q \rangle| = \frac{1}{3} \notin \{0, \frac{1}{2}, 1\}$, neither branch is Clifford-equivalent to $\ket{\CCZ}$, and any further Pauli measurement collapses the register to at most $2$ qubits (plus a disentangled $\ket{0}$ qubit), which cannot support $\ket{\CCZ}$. Hence Class~II Paulis achieve conversion probability $0$.
+  \end{itemize}
+  \item Consequently, even with arbitrary stabilizer ancillas,
+  \begin{equation}
+    p_{\max}^{\Stab}\bigl(\ket{\eta_-} \to \ket{\CCZ}\bigr) = \frac{2}{3} < 1 = p_{\max}^{\mathrm{CKSP}}\bigl(\ket{\eta_-} \to \ket{\CCZ}\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Direct exact integer Walsh--Hadamard evaluation of $\bra{\eta_-} P \ket{\eta_-} = \frac{1}{6} \sum_{x \in S} \bra{x} P \ket{\eta_-}$ over $S = \{1,2,4,6,8,9\}$ shows that every $P$ with odd $Y$-weight has $\bra{\eta_-} P \ket{\eta_-} = 0$ (as $\ket{\eta_-}$ is real), while the remaining even-$Y$ Paulis take values exclusively in $\{0, \pm \frac{1}{3}, 1\}$ with exact multiplicities $(1, 135, 120)$ (machine-checked in Lean~4: \path{CCZConc.etaMinus_flat_pauli_spectrum}).
+
+(b) Let $P$ be any nontrivial $4$-qubit Pauli, and let $\ket{\phi_\pm} = \frac{I \pm P}{2}\ket{\eta_-}$ be the two unnormalized post-measurement branches (with probabilities $p_\pm = \frac{1 \pm \bra{\eta_-}P\ket{\eta_-}}{2}$). For any $4$-qubit Pauli $Q$ commuting with $P$, the algebraic identity
+\begin{equation}
+  \label{eq:comm-proj-id}
+  (I + s P) Q (I + s P) = 2(Q + s P Q) \qquad (s \in \{+1,-1\})
+\end{equation}
+gives the post-measurement expectation value
+\begin{equation}
+  \label{eq:post-exp}
+  \bra{\hat{\phi}_s} Q \ket{\hat{\phi}_s} = \frac{\bra{\eta_-} Q \ket{\eta_-} + s \bra{\eta_-} P Q \ket{\eta_-}}{1 + s \bra{\eta_-} P \ket{\eta_-}}.
+\end{equation}
+Using~\eqref{eq:post-exp}:
+\begin{itemize}[leftmargin=1.6em]
+  \item For each of the $135$ Paulis with $|\bra{\eta_-} P \ket{\eta_-}| = \frac{1}{3}$, let $s = -\operatorname{sgn}(\bra{\eta_-}P\ket{\eta_-})$ denote the minor branch ($p_s = \frac{1}{3}$). Exhaustive certificate verification over all $135$ cases exhibits three $\mathbb{F}_2$-linearly independent mutually commuting Paulis $Q_1, Q_2, Q_3$ commuting with $P$ (and independent of $P$) such that $\bra{\hat{\phi}_s} Q_i \ket{\hat{\phi}_s} = \pm 1$ for $i=1,2,3$ (Lean~4 theorem \path{etaMinus_135_minor_stabilizer_certified}). Thus the $3$-qubit reduced minor state has an $8$-element stabilizer group, so it is a pure stabilizer state and yields $0$ copies of $\ket{\CCZ}$. Hence the total $\ket{\CCZ}$ conversion probability from any Class~I measurement is at most $p_{-s} = \frac{2}{3}$. Conversely, achievability of $\frac{2}{3}$ holds identically across all $135$ Class~I Paulis: for every one of the $135$ major branches, \path{verify_zero_float.py} constructively certifies an explicit $3$-qubit Clifford unitary (mapping a maximal commuting triple of weight-$\frac{1}{2}$ Paulis to $(Z_0, Z_1, Z_2)$ via $H, S, \CNOT$ and matching $H^{\otimes 3}\ket{\CCZ}$ up to diagonal Cliffords $X, S, \mathrm{CZ}, Z$) that converts the major branch directly to exact $\ket{\CCZ}$ (and $Z_1$ is already decoded explicitly by $C_{\mathrm{dec},3}$ in Theorem~\ref{thm:stab}).
+  \item For each of the $120$ Paulis with $\bra{\eta_-} P \ket{\eta_-} = 0$, both branches have probability $p_\pm = \frac{1}{2}$. Exhaustive kernel verification over all $120$ cases exhibits a $4$-qubit Pauli $Q$ commuting with $P$ ($Q \notin \{I, P\}$) such that $\bra{\eta_-} Q \ket{\eta_-} = \pm \frac{1}{3}$ and $\bra{\eta_-} P Q \ket{\eta_-} = 0$ (Lean~4 theorem \path{etaMinus_120_hoggar_witness_certified}). By~\eqref{eq:post-exp}, \emph{both} post-measurement branches satisfy $|\bra{\hat{\phi}_\pm} Q \ket{\hat{\phi}_\pm}| = \frac{1}{3} \notin \{0, \frac{1}{2}, 1\}$ (and \path{verify_zero_float.py} verifies across all $120$ Paulis, alongside Lean~4 theorem \path{etaMinus_rep_hoggar_full_spectrum} on the canonical representative, that all $63$ nontrivial $3$-qubit Paulis have expectation $\pm \frac{1}{3}$). Since every state Clifford-equivalent to $\ket{\CCZ}$ has Pauli expectation values strictly in $\{0, \pm \frac{1}{2}, \pm 1\}$, the single witness $Q$ already proves neither branch is Clifford-equivalent to $\ket{\CCZ}$. Moreover, any subsequent nontrivial Pauli measurement $P'$ on a $3$-qubit state produces a post-measurement state stabilized by $\pm P'$, hence with stabilizer nullity $\nu \coloneqq n - \log_2 |\mathrm{Stab}| \le 3 - 1 = 2$. Because stabilizer nullity is non-increasing under Clifford unitaries, stabilizer ancilla attachment, Pauli measurements, and partial trace of product states~\cite{beverland2020lower}, whereas $\ket{\CCZ}$ has stabilizer nullity $\nu(\ket{\CCZ}) = 3 - 0 = 3 > 2$, no further stabilizer operations can convert either post-measurement state into $\ket{\CCZ}$. Thus every Class~II Pauli achieves conversion probability $0$.
+\end{itemize}
+
+(c) By Theorem~\ref{thm:ancilla}, stabilizer ancillas cannot increase $p_{\max}^{\Stab}(\ket{\eta_-} \to \ket{\CCZ})$. Any ancilla-free stabilizer protocol converting the $4$-qubit state $\ket{\eta_-}$ to the $3$-qubit target $\ket{\CCZ}$ must perform at least one nontrivial $4$-qubit Pauli measurement: if a $0$-measurement Clifford $C$ mapped $\ket{\eta_-} \mapsto \ket{\CCZ}_A \otimes \ket{\chi}_B$, then the Pauli $P = C^\dagger(X_0 \otimes I_B)C$ would satisfy $|\bra{\eta_-}P\ket{\eta_-}| = |\bra{\CCZ}X_0\ket{\CCZ}| = \frac{1}{2}$, contradicting part~(a) (alternatively, measuring $B$ in the $Z$-basis as in Lemma~\ref{lem:bellman-red}(ii) reduces any $0$-measurement leaf to a $1$-measurement protocol). Part~(b) proves every first Pauli measurement gives conversion probability $\frac{2}{3}$ (Class~I) or $0$ (Class~II), hence $p_{\max}^{\Stab}(\ket{\eta_-} \to \ket{\CCZ}) = \frac{2}{3}$. Conversely, the four-Kraus $\mathrm{CKSP}$ instrument of Theorem~\ref{thm:ksp} restricted to $\mathcal{H}_4$ (with $3$ accepted Kraus operators and $K_{\mathrm{fail}}^{\mathrm{sub}}\ket{\eta_-} = 0$) achieves $1$.
+\end{proof}
+
+\section{Exact Parity-Sector Bellman Optimality, KSP-vs-Stabilizer Separation, and Even-Weight Triples}
+\label{sec:bellman}
+
+Theorem~\ref{thm:obstruction} establishes optimality on the residual $4$-qubit state $\ket{\eta_-}$ \emph{after} measuring $Q$ and $Z_{p_0} Z_{q_0}$. Could a different adaptive sequence of Pauli measurements inside sector $S_{11}$ (bypassing $Q$ altogether) achieve strictly more than $12/14$ of $\|\ket{v_{11}}\|^2$, and thus strictly more than $m_3(\psi)$? We now rule this out completely by exact zero-float Bellman optimization across the entire $6$-qubit parity sector.
+
+\subsection{Exact Parity-Sector Bellman Optimality}
+
+Let $\mathcal{U}_8^{\mathrm{par}} \subset \mathcal{U}_8$ denote the class of universal adaptive stabilizer protocols that begin by measuring the global parity operators $(X^{\otimes 8}, Z^{\otimes 8})$ (followed by any adaptive sequence of Clifford unitaries, Pauli measurements, stabilizer ancillas, classical feedforward, and discarding). Because $\ket{\CCZ}$ has $m = 3 \le 6$ qubits and trivial Pauli stabilizer group, Theorem~\ref{thm:ancilla} applies throughout.
+
+After the initial measurement of $(X^{\otimes 8}, Z^{\otimes 8})$:
+\begin{itemize}[leftmargin=1.8em]
+  \item On sector $S_{00} = (+1,+1)$, $\Pi_{S_{00}}\Sym^8(\mathbb{C}^2)$ lies entirely in $\mathcal{S}_{\mathrm{stab}}^{(8)}$ (since $\dim \mathcal{V}_8 = 3$ is already spanned by $\ket{A\Phi_6}, \ket{B\Phi_6}, \ket{C\Phi_6}$ inside $S_{11} \oplus S_{01} \oplus S_{10}$), so every universal protocol must reject on $S_{00}$ (acceptance probability $0$).
+  \item On each nontrivial sector $S \in \{S_{11}, S_{01}, S_{10}\}$, applying the transversal Clifford $U_S$ followed by the Bell decoder $B_4$, the six parity-accumulating gates $\CNOT_{p_0,p_1,p_2\to p_3}\CNOT_{q_0,q_1,q_2\to q_3}$, and the two Pauli flips $X_{p_3} X_{q_3}$ maps the stabilized sector $S_{11}$ (stabilizers $-X^{\otimes 8}, -Z^{\otimes 8}$, which $B_4$ sends to $-Z_{p_0}Z_{p_1}Z_{p_2}Z_{p_3}$ and $-Z_{q_0}Z_{q_1}Z_{q_2}Z_{q_3}$) isometrically onto $\mathcal{H}_6 \otimes \ket{00}_{\mathrm{par}}$, where the $6$-qubit symmetric projection is $\spanop\{\ket{v_{11}}, \ket{w_{\mathrm{bad}}}\} \subset \mathcal{H}_6$ with $\|\ket{v_{11}}\|^2 = 14$, $\|\ket{w_{\mathrm{bad}}}\|^2 = 2$, and $\ket{w_{\mathrm{bad}}} \propto \Pi_{S_{11}}\ket{+i}^{\otimes 8}$. Applying Theorem~\ref{thm:ancilla} directly to the two fixed parity qubits $\ket{00}_{\mathrm{par}}$ (together with any additional stabilizer ancillas) eliminates all subsequent measurements or leaf Cliffords touching those two qubits, reducing the continuation on sector $S$ without loss of acceptance probability to a $6$-qubit ancilla-free adaptive stabilizer protocol on $\mathcal{H}_6$ alone.
+\end{itemize}
+Any universal protocol on $\mathcal{H}_6$ must therefore satisfy the joint subspace condition at every accepted leaf $\mathcal{L}$:
+\begin{equation}
+  \label{eq:bellman-leaf}
+  K_{\mathcal{L}} \ket{w_{\mathrm{bad}}} = 0 \qquad \text{and} \qquad
+  K_{\mathcal{L}} \ket{v_{11}} \propto \ket{\CCZ} \quad (\text{up to a } 3\text{-qubit Clifford}).
+\end{equation}
+
+Define the exact Bellman value function $V_n^{\mathrm{true}}(\ket{v}, \ket{w})$ and its sound spectral relaxation $V_n^{\mathrm{spec}}(\ket{v}, \ket{w})$ for $n \in \{3, 4, 5, 6\}$ qubits on an unnormalized pair $(\ket{v}, \ket{w})$ by:
+\begin{align}
+  V_3^{\mathrm{true}}(\ket{v}, \ket{w}) &\coloneqq \begin{cases}
+    \|\ket{v}\|^2 & \text{if } \ket{w} = 0 \text{ and } \ket{v} \neq 0 \text{ is Clifford-equivalent to } \ket{\CCZ}, \\
+    0 & \text{otherwise},
+  \end{cases} \\
+  V_3^{\mathrm{spec}}(\ket{v}, \ket{w}) &\coloneqq \begin{cases}
+    \|\ket{v}\|^2 & \text{if } \ket{w} = 0 \text{ and } \ket{v} \neq 0 \text{ has Pauli spectrum } \{1^1, (\frac{1}{2})^{28}, 0^{35}\}, \\
+    0 & \text{otherwise},
+  \end{cases} \\
+  V_n^\bullet(\ket{v}, \ket{w}) &\coloneqq \max_{P \in \mathcal{P}_n \setminus \{I\}} \Bigl( V_{n-1}^\bullet\bigl(R_{P,+}(\ket{v}),\, R_{P,+}(\ket{w})\bigr) \nonumber \\
+  &\qquad\qquad\qquad + V_{n-1}^\bullet\bigl(R_{P,-}(\ket{v}),\, R_{P,-}(\ket{w})\bigr) \Bigr), \label{eq:bellman-rec}
+\end{align}
+for $\bullet \in \{\mathrm{true}, \mathrm{spec}\}$, where $R_{P,\pm} : \mathcal{H}_n \to \mathcal{H}_{n-1}$ denotes exact Pauli projection $\Pi_P^\pm$ followed by a Clifford unitary $D_P$ mapping $P \mapsto Z_n$ and discarding the disentangled $\ket{0}_n$ qubit (after $X_n^{(1-s)/2}$). Note that $V_n^\bullet$ is independent of the choice of reducing Clifford $D_P$, because any two choices differ by an $(n-1)$-qubit Clifford unitary on $\mathcal{H}_{n-1}$ and both $V_3^{\mathrm{true}}$ and $V_3^{\mathrm{spec}}$ are Clifford-invariant. Because every $3$-qubit state Clifford-equivalent to $\ket{\CCZ}$ necessarily has Pauli spectrum $\{1^1, (\frac{1}{2})^{28}, 0^{35}\}$, we have $V_3^{\mathrm{true}} \le V_3^{\mathrm{spec}}$ and therefore $V_n^{\mathrm{true}} \le V_n^{\mathrm{spec}}$ for all $n \ge 3$ without requiring any converse characterization of the Pauli spectrum.
+
+\begin{lemma}[Reduction to deterministic depth-3 Bellman recursion]
+\label{lem:bellman-red}
+Every universal adaptive stabilizer protocol (possibly using stabilizer ancillas, classical randomization, arbitrary sequences of commuting or anticommuting Pauli measurements, and early partial-trace discarding) converting $\spanop\{\ket{v_{11}}, \ket{w_{\mathrm{bad}}}\} \subset \mathcal{H}_6$ into $\ket{\CCZ} \in \mathcal{H}_3$ achieves total $\ket{v_{11}}$-squared-norm yield at most $V_6^{\mathrm{true}}(\ket{v_{11}}, \ket{w_{\mathrm{bad}}}) \le V_6^{\mathrm{spec}}(\ket{v_{11}}, \ket{w_{\mathrm{bad}}})$.
+\end{lemma}
+
+\begin{proof}
+We proceed by backward induction on $n \in \{3, 4, 5, 6\}$ for an arbitrary adaptive stabilizer protocol acting on $\mathcal{H}_n$ (plus arbitrary stabilizer ancillas):
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Ancillas and non-commuting measurements:} By Theorem~\ref{thm:ancilla} (since $m = 3 \le n$ and $\ket{\CCZ}$ has trivial stabilizer group), initial stabilizer ancillas are eliminated at zero cost. If the protocol performs a nontrivial first Pauli measurement $P \in \mathcal{P}_n \setminus \{I\}$ on $n \in \{4,5,6\}$ qubits, let $D_P$ be an $n$-qubit Clifford unitary with $D_P P D_P^\dagger = Z_n$. On outcome $s \in \{\pm 1\}$, applying $X_n^{(1-s)/2} D_P$ leaves the state in the exact product form $R_{P,s}(\ket{v}) \otimes \ket{0}_n$ (and $R_{P,s}(\ket{w}) \otimes \ket{0}_n$). Viewing qubit $n$ as a fresh stabilizer ancilla in $\ket{0}_n$ alongside the $(n-1)$-qubit data register (with $m = 3 \le n-1$), Theorem~\ref{thm:ancilla} eliminates every downstream measurement coupling to qubit $n$ (including any Pauli anticommuting with $P$) and decouples every downstream leaf Clifford from qubit $n$, reducing the $s$-subtree strictly to an ancilla-free protocol on $\mathcal{H}_{n-1}$.
+  \item \emph{Early discarding ($<3$ measurements):} If an accepted leaf halts on $k \in \{4,5,6\}$ qubits without further measurement and outputs $\ket{\CCZ}_A \otimes \ket{\chi}_B$ after a $k$-qubit Clifford unitary $C_{\mathcal{L}}$ (discarding the $k-3$ qubits in $B$), measuring each of the $k-3$ discarded qubits in the computational $Z$-basis (conjugated back through $C_{\mathcal{L}}$ into $k-3$ commuting Pauli measurements) and accepting all $2^{k-3}$ outcomes yields the exact same acceptance probability since $\sum_{z \in \{0,1\}^{k-3}} |\braket{z}{\chi}|^2 = 1$.
+  \item \emph{Base case $n=3$:} Performing any nontrivial Pauli measurement $P$ on $n=3$ qubits yields a post-measurement state stabilized by $\pm P$, hence with stabilizer nullity $\nu \le 3 - 1 = 2$. Because stabilizer nullity cannot increase under stabilizer operations~\cite{beverland2020lower} whereas $\nu(\ket{\CCZ}) = 3$, no further measurements can reach $\ket{\CCZ}$. Hence at $n=3$ only a $0$-measurement leaf Clifford can succeed, yielding at most $V_3^{\mathrm{true}}(\ket{v}, \ket{w})$.
+  \item \emph{Classical randomization:} Because every accepted leaf satisfies $K_{\mathcal{L}}\ket{w_{\mathrm{bad}}} = 0$, the sector projection $\Pi_{S_{11}}\ket{\psi}^{\otimes 8} = \alpha(\psi)\ket{v_{11}} + \beta(\psi)\ket{w_{\mathrm{bad}}}$ maps to $\alpha(\psi) K_{\mathcal{L}}\ket{v_{11}}$ on every accepted leaf. Thus the normalized yield $p_\Lambda(\psi)/|\alpha(\psi)|^2 = \sum_{\mathcal{L}} \|K_{\mathcal{L}}\ket{v_{11}}\|^2 / \|\ket{v_{11}}\|^2$ is a state-independent linear functional over the convex hull of deterministic depth-$3$ decision trees, hence attains its maximum at a deterministic protocol bounded inductively by~\eqref{eq:bellman-rec}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Exact lossless pruning identities for $V_n^{\mathrm{spec}}$]
+\label{lem:bellman-prune}
+The spectral Bellman relaxation $V_n^{\mathrm{spec}}$ of~\eqref{eq:bellman-rec} satisfies:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Product-ancilla invariance:} For every $k \in \{4, 5\}$ and arbitrary unnormalized $(k-1)$-qubit vectors $(\ket{\chi}, \ket{\omega})$,
+  \begin{equation}
+    V_k^{\mathrm{spec}}\bigl(\ket{\chi} \otimes \ket{0},\, \ket{\omega} \otimes \ket{0}\bigr) = V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega}).
+  \end{equation}
+  \item \emph{Depth-$5$ joint-eigenstate reduction:} For any $5$-qubit pair $(\ket{v}, \ket{w})$ with $\ket{w} \neq 0$, if a nontrivial $5$-qubit Pauli $Q$ satisfies $Q\ket{v} = s_v \ket{v}$ and $Q\ket{w} = s_w \ket{w}$ ($s_v, s_w \in \{\pm 1\}$), then:
+  \begin{itemize}[leftmargin=1.4em]
+    \item if $s_v = s_w$, $V_5^{\mathrm{spec}}(\ket{v}, \ket{w}) = V_4^{\mathrm{spec}}\bigl(R_{Q,s_v}(\ket{v}),\, R_{Q,s_v}(\ket{w})\bigr)$;
+    \item if $s_v = -s_w$, $V_5^{\mathrm{spec}}(\ket{v}, \ket{w}) = V_4^{\mathrm{spec}}\bigl(R_{Q,s_v}(\ket{v}),\, 0\bigr)$.
+  \end{itemize}
+  \item \emph{Depth-$4$ $\ket{w}$-stabilizer filter:} For any $4$-qubit pair $(\ket{v}, \ket{w})$ with $\ket{w} \neq 0$, any first measurement $P \in \mathcal{P}_4 \setminus \{I\}$ achieving nonzero sum in~\eqref{eq:bellman-rec} must satisfy $P\ket{w} = \pm \ket{w}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The lower bound $V_k^{\mathrm{spec}}(\ket{\chi}\otimes\ket{0}, \ket{\omega}\otimes\ket{0}) \ge V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega})$ is immediate by measuring $Z_k$ (whose $+1$ outcome yields $(\ket{\chi},\ket{\omega})$ directly and whose $-1$ outcome is $0$). For the reverse inequality, first observe the base case $k=3$: any $3$-qubit state of the form $\ket{\phi}\otimes\ket{0}$ is stabilized by $Z_3$, so it has at least two Paulis ($I, Z_3$) with $|\langle P \rangle| = 1$, contradicting the spectrum $\{1^1, (\frac{1}{2})^{28}, 0^{35}\}$; hence $V_3^{\mathrm{spec}}(\ket{\phi}\otimes\ket{0}, \cdot) = 0$. Now suppose inductively that $V_{k-1}^{\mathrm{spec}}(\ket{\phi}\otimes\ket{0}, \ket{\eta}\otimes\ket{0}) \le V_{k-2}^{\mathrm{spec}}(\ket{\phi}, \ket{\eta})$ (for $k=4$, this means $V_3^{\mathrm{spec}}(\ket{\phi}\otimes\ket{0},\cdot)=0$), and consider any nontrivial measurement $P = P_{\mathrm{data}} \otimes P_{\mathrm{anc}}$ on $k$ qubits:
+\begin{itemize}[leftmargin=1.6em]
+  \item If $P_{\mathrm{anc}} \in \{I, Z\}$ and $P_{\mathrm{data}} = I$ (i.e. $P = Z_k$), the two outcomes are $(\ket{\chi},\ket{\omega})$ and $(0,0)$, giving $V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega})$.
+  \item If $P_{\mathrm{anc}} \in \{I, Z\}$ and $P_{\mathrm{data}} \neq I$, measuring $P$ leaves the last qubit unentangled in $\ket{0}$, so each outcome $s \in \{\pm 1\}$ reduces to $\bigl(R_{P_{\mathrm{data}},s}(\ket{\chi})\otimes\ket{0},\, R_{P_{\mathrm{data}},s}(\ket{\omega})\otimes\ket{0}\bigr)$. For $k=4$, both $V_3^{\mathrm{spec}}$ terms vanish; for $k=5$, the induction hypothesis bounds their sum by $\sum_{s=\pm 1} V_3^{\mathrm{spec}}\bigl(R_{P_{\mathrm{data}},s}(\ket{\chi}), R_{P_{\mathrm{data}},s}(\ket{\omega})\bigr) \le V_4^{\mathrm{spec}}(\ket{\chi}, \ket{\omega})$.
+  \item If $P_{\mathrm{anc}} \in \{X, Y\}$, by~\eqref{eq:anc-elim} (and Case~3 of Theorem~\ref{thm:ancilla}), applying the $k$-qubit Clifford $W_s^\dagger$ maps the unnormalized post-measurement state $\frac{1}{\sqrt{2}}W_s(\ket{\chi}\otimes\ket{0})$ back to $\frac{1}{\sqrt{2}}(\ket{\chi}\otimes\ket{0})$, so disentangling the single $\ket{0}$ qubit yields $\frac{1}{\sqrt{2}}(\ket{\chi}, \ket{\omega})$ on $k-1$ qubits. Since $V_{k-1}^{\mathrm{spec}}$ is Clifford-invariant and homogeneous of degree $1$ in squared norm, the two outcomes sum to $\frac{1}{2} V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega}) + \frac{1}{2} V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega}) = V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega})$.
+\end{itemize}
+Taking the maximum over all $P \in \mathcal{P}_k \setminus \{I\}$ proves $V_k^{\mathrm{spec}}(\ket{\chi}\otimes\ket{0}, \ket{\omega}\otimes\ket{0}) = V_{k-1}^{\mathrm{spec}}(\ket{\chi}, \ket{\omega})$.
+
+(ii) Conjugate $Q$ by a $5$-qubit Clifford $D_Q$ so that $D_Q Q D_Q^\dagger = s_v Z_5$. If $s_v = s_w$, both $D_Q \ket{v} = R_{Q,s_v}(\ket{v}) \otimes \ket{0}$ and $D_Q \ket{w} = R_{Q,s_v}(\ket{w}) \otimes \ket{0}$, so part~(i) gives equality immediately. If $s_v = -s_w$, measuring $Q$ directly annihilates $\ket{w}$ on the $s_v$-branch at zero norm loss to $\ket{v}$ and achieves $V_4^{\mathrm{spec}}(R_{Q,s_v}(\ket{v}), 0)$; conversely, monotonicity in the $\ket{w}$-constraint and part~(i) give $V_5^{\mathrm{spec}}(\ket{v}, \ket{w}) \le V_5^{\mathrm{spec}}(\ket{v}, 0) = V_5^{\mathrm{spec}}(R_{Q,s_v}(\ket{v})\otimes\ket{0}, 0) = V_4^{\mathrm{spec}}(R_{Q,s_v}(\ket{v}), 0)$, proving exact equality.
+
+(iii) At $n=4$, a term $V_3^{\mathrm{spec}}(R_{P,s}(\ket{v}), R_{P,s}(\ket{w}))$ is nonzero only if $R_{P,s}(\ket{w}) = 0$, i.e. $\Pi_P^s \ket{w} = 0$, which holds for $\ket{w} \neq 0$ if and only if $P\ket{w} = -s\ket{w}$.
+\end{proof}
+
+The $6$-qubit pair $(\ket{v_{11}}, \ket{w_{\mathrm{bad}}})$ is invariant (up to sign on $\ket{w_{\mathrm{bad}}}$) under a $48$-element Clifford symmetry group $G_{\mathrm{sym}} \cong S_4 \times \mathbb{Z}_2$ generated by permuting the four Bell pairs $(0,1),(2,3),(4,5),(6,7)$ and swapping the $p$-bits with the $q$-bits. This symmetry group partitions all $4^6 - 1 = 4095$ nontrivial $6$-qubit Paulis into exactly $153$ orbits.
+
+\begin{theorem}[Parity-sector optimality, KSP separation, and even-weight triples]
+\label{thm:bellman}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact parity-sector Bellman optimality:} Evaluating the sound zero-float Bellman relaxation $V_6^{\mathrm{spec}}$ in~\eqref{eq:bellman-rec} across all $153$ $G_{\mathrm{sym}}$-orbits ($4095$ nontrivial $6$-qubit Paulis) on $(\ket{v_{11}}, \ket{w_{\mathrm{bad}}})$ yields the exact global maximum $V_6^{\mathrm{spec}}(\ket{v_{11}}, \ket{w_{\mathrm{bad}}}) = 12$ out of $\|\ket{v_{11}}\|^2 = 14$, with exact orbit-weighted first-measurement distribution
+  \begin{equation}
+    \#\{V_6^{\mathrm{spec},(P)} = 12\} = 2275,\quad
+    \#\{V_6^{\mathrm{spec},(P)} = 10\} = 868,\quad
+    \#\{V_6^{\mathrm{spec},(P)} = 8\} = 952
+  \end{equation}
+  over all $P \in \mathcal{P}_6 \setminus \{I\}$. Combined with achievability of $12$ by $\Lambda_{\mathrm{stab}}$ (Theorem~\ref{thm:stab}), this yields $V_6^{\mathrm{true}}(\ket{v_{11}}, \ket{w_{\mathrm{bad}}}) = 12$. By Lemma~\ref{lem:bellman-red}, every universal adaptive stabilizer protocol in $\mathcal{U}_8^{\mathrm{par}}$ obeys $p_\Lambda(\psi) \le \frac{12}{14} \cdot \frac{7}{6} m_3(\psi) = m_3(\psi)$, which is saturated by $\Lambda_{\mathrm{stab}}$. In particular, there is a strict operational separation between parity-sector stabilizer protocols and Kraus-stabilizer-preserving instruments:
+  \begin{equation}
+    \label{eq:separation}
+    p_8^{\Stab,\mathrm{par}}(\psi) = m_3(\psi) < \frac{7}{6} m_3(\psi) = p_8^{\mathrm{CKSP}}(\psi) = p_8^{\KSP}(\psi) = p_8^{\CSP}(\psi) = p_8^{\CP}(\psi).
+  \end{equation}
+  \item \textbf{Necessary even-weight triple characterization of unrestricted leaves:} Let $\Pi_G$ be the stabilizer projector of any accepted leaf of an unrestricted universal eight-copy stabilizer protocol $\Lambda \in \mathcal{U}_8$. Then the abelian leaf stabilizer group $G$ (with signs) must contain three commuting signed Paulis $(-Z^a, -X^b, -Y^c)$ ($a, b, c \in \{0,1\}^8 \setminus \{0^8\}$) with strictly even Hamming weights $|a|, |b|, |c| \in \{2,4,6,8\}$ and pairwise even overlaps $|a \wedge b|, |a \wedge c|, |b \wedge c| \equiv 0 \pmod{2}$. Define the $\mathbb{F}_2$-rank of such a triple as $\dim_{\mathbb{F}_2}\spanop_{\mathbb{F}_2}\{(a,0), (0,b), (c,c)\} \in \{2, 3\}$ (where rank~$2$ occurs if and only if $a=b=c$ with $|a| \equiv 2 \pmod 4$), its \emph{canonical Venn signature} as the lexicographically minimal $8$-tuple of Venn region cardinalities $(n_{000}, n_{100}, n_{010}, n_{001}, n_{110}, n_{101}, n_{011}, n_{111})$ under $S_3$ permuting the three Pauli axes $(a,b,c)$ (realized by $H^{\otimes 8}$ and $(SH)^{\otimes 8}$, which preserve all minus signs on even-weight Paulis), and say that it has nonzero $\mathcal{V}_8$ support if $\Pi_{-Z^a}\Pi_{-X^b}\Pi_{-Y^c}\Pi_{\mathcal{V}_8} \neq 0$. Under $S_8 \times S_3$, there are exactly $55$ canonical even-weight Venn triples with nonzero $\mathcal{V}_8$ support: $1$ rank-$2$ triple (the $6$-qubit block $(6,6,6)$ of Rizzo and Leone~\cite{rizzo2026universal}) and $54$ rank-$3$ triples (including the $3$-cube partition $(1,1,1,1,1,1,1,1)$). Note that this census is a necessary condition on individual accepted leaves and does not by itself bound the maximum achievable yield over $\mathcal{U}_8 \setminus \mathcal{U}_8^{\mathrm{par}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Because every $g \in G_{\mathrm{sym}}$ is a Clifford unitary preserving $\ket{v_{11}}$ and preserving $\ket{w_{\mathrm{bad}}}$ up to global sign, $V_6^{\mathrm{spec},(g P g^\dagger)} = V_6^{\mathrm{spec},(P)}$ for every $P \in \mathcal{P}_6 \setminus \{I\}$. Evaluating $V_6^{\mathrm{spec},(P)}$ exactly in Gaussian-integer and rational arithmetic (zero floats, zero tolerances, with runtime \texttt{int64} overflow assertions enforcing $|\mathrm{re}|, |\mathrm{im}| < 2^{27}$ before squaring) via \path{scripts/verify_bellman_s11_exact.py} across all $153$ orbit representatives (certificate \path{certificates/bellman_s11_153_orbits.json}, using the exact lossless pruning rules proved in Lemma~\ref{lem:bellman-prune}) produces $V_6^{\mathrm{spec},(P)} \in \{8, 10, 12\}$ for every orbit, with maximum $12$ attained on $2275$ Paulis (including $Q$, for which $V_5^{\mathrm{spec}}(\Pi_Q^+) = 8$ and $V_5^{\mathrm{spec}}(\Pi_Q^-) = 4$, giving $8+4=12$). Because $\Lambda_{\mathrm{stab}}$ achieves $12$ (Theorem~\ref{thm:stab}), $12 \le V_6^{\mathrm{true}} \le V_6^{\mathrm{spec}} = 12$. Furthermore, from~\eqref{eq:sec-S11}--\eqref{eq:sec-S10}, the transversal Cliffords $U_{01}$ and $U_{10}$ map the surviving stabilizer directions of $S_{01}$ and $S_{10}$ directly onto the identical vector $\ket{e_1} - \ket{e_3}$: specifically, $\Pi_{S_{11}}\ket{\pm i}^{\otimes 8} = \pm\frac{i}{16}(\ket{e_1}-\ket{e_3})$, $U_{01}\Pi_{S_{01}}\ket{\pm}^{\otimes 8} = \mp\frac{i}{16}(\ket{e_1}-\ket{e_3})$, and $U_{10}\Pi_{S_{10}}\ket{0/1}^{\otimes 8} = \mp\frac{i}{16}(\ket{e_1}-\ket{e_3})$. Hence all three sectors $S_{11}, S_{01}, S_{10}$ map isomorphically onto the exact same $6$-qubit pair $(\ket{v_{11}}, \ket{w_{\mathrm{bad}}})$ and contribute $(|A|^2, |B|^2, |C|^2)$ proportional to the universal CP weight $\frac{7}{6} m_3(\psi)$. Lemma~\ref{lem:bellman-red} therefore implies that every protocol in $\mathcal{U}_8^{\mathrm{par}}$ has acceptance probability at most $\frac{12}{14} \cdot \frac{7}{6} m_3(\psi) = m_3(\psi)$. Equality holds for $\Lambda_{\mathrm{stab}}$, and strict inequality~\eqref{eq:separation} follows from Theorem~\ref{thm:ksp}.
+
+(b) By Theorem~\ref{thm:ancilla} (and its recursive application as in Lemma~\ref{lem:bellman-red}(i)), every accepted leaf of an unrestricted universal protocol $\Lambda \in \mathcal{U}_8$ reduces to a Pauli stabilizer projector $\Pi_G = |G|^{-1} \sum_{g \in G} g$ for an abelian signed Pauli group $G$ on $\mathcal{H}_8$ (followed by a leaf Clifford). Since $\Lambda$ outputs exact $\ket{\CCZ}$ on accepted leaves, $\Pi_G \ket{\sigma}^{\otimes 8} = 0$ for all $\sigma \in \mathcal{S}_1$. For $\sigma = \ket{0}$, a Pauli $s Z^a X^b$ ($s \in \{\pm 1\}$) fixes $\ket{0}^{\otimes 8}$ up to sign if and only if $b = 0$, and sends $\ket{0}^{\otimes 8}$ to $s\ket{0}^{\otimes 8}$; hence $\bra{0}^{\otimes 8} \Pi_G \ket{0}^{\otimes 8} = 0$ requires some $-Z^a \in G$ with $a \neq 0^8$. Moreover, for $\sigma = \ket{1}$, $(-Z^a)\ket{1}^{\otimes 8} = -(-1)^{|a|}\ket{1}^{\otimes 8}$, while the Pauli projector annihilates $\ket{1}^{\otimes 8}$ automatically if $|a|$ is even (and if $G$ contains $-Z^{a_1}$ with $|a_1|$ odd, then $\bra{1}^{\otimes 8} \Pi_G \ket{1}^{\otimes 8} = 0$ requires another $-Z^{a_2} \in G$ with $|a_2|$ even, or $+Z^{a_2} \in G$ with $|a_2|$ odd, whose product $(-Z^{a_1})(+Z^{a_2}) = -Z^{a_1 \oplus a_2} \in G$ has even weight $|a_1 \oplus a_2| \equiv |a_1| + |a_2| \equiv 0 \pmod{2}$ and is nonzero because $a_1 = a_2$ would yield $-I \in G$, impossible). Thus in every case $G$ contains $-Z^a$ with $|a| \in \{2,4,6,8\}$ (with the bit-parity XOR existence step formally checked in Lean~4, \path{CCZConc.even_weight_triple_lemma}). Applying the single-qubit Clifford symmetries $H^{\otimes 8}$ (mapping $\ket{0},\ket{1}$ to $\ket{+},\ket{-}$ and $Z \mapsto X$) and $(SH)^{\otimes 8}$ (mapping $\ket{0},\ket{1}$ to $\ket{+i},\ket{-i}$ and $Z \mapsto Y$) yields $-X^b \in G$ and $-Y^c \in G$ with $|b|, |c| \in \{2,4,6,8\}$. Mutual commutativity of $G$ forces $|a \wedge b|, |a \wedge c|, |b \wedge c|$ all even. Partitioning $\{0,\dots,7\}$ into the $8$ Venn regions of $(a,b,c)$ and enumerating all compositions of $8$ up to $S_8 \times S_3$ with nonzero $\mathcal{V}_8$ projection yields exactly $55$ canonical triples ($1$ rank-$2$ triple with $a=b=c$ of weight $6$, plus $54$ rank-$3$ triples), certified in zero-float arithmetic in \path{verify_zero_float.py}.
+\end{proof}
+
+\begin{remark}[Remaining open problem]
+Theorems~\ref{thm:invariant}--\ref{thm:bellman} refute the $p_8^*(\psi) = \frac{2}{3} m_3(\psi)$ conjecture posed in QIQCOP \path{op_bc61eaba5c332fec}, establish exact saturation $p_8^{\mathrm{CKSP}}(\psi) = p_8^{\KSP}(\psi) = p_8^{\CSP}(\psi) = p_8^{\CP}(\psi) = \frac{7}{6} m_3(\psi)$, and prove exact parity-sector optimality $p_8^{\Stab,\mathrm{par}}(\psi) = m_3(\psi)$. Determining whether any unrestricted non-parity-aligned adaptive stabilizer protocol in $\mathcal{U}_8 \setminus \mathcal{U}_8^{\mathrm{par}}$ (using rank-$3$ even-weight leaves from the $54$ non-block triples of Theorem~\ref{thm:bellman}(b) without first measuring $X^{\otimes 8}$ and $Z^{\otimes 8}$) can exceed $m_3(\psi)$ and narrow the remaining window $[1, \frac{7}{6}] m_3(\psi)$ remains open.
+\end{remark}
+
+\section{Machine-Checked Formalization in Lean 4.36.0 and Zero-Float Certificates}
+\label{sec:formal}
+
+To guarantee complete reproducibility without numerical tolerances or floating-point rounding, our results are verified at two complementary levels in the companion repository \url{https://github.com/lluiseriksson/ccz-eight-copy-concentration} (tag \texttt{v1.0.0}):
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Pure-Init Lean 4.36.0 formalization (\path{lean/CCZConc/}):}
+  A self-contained $8$-module Lean 4.36.0 library (\path{Field}, \path{VecBase}, \path{Witnesses}, \path{EtaWitnesses}, \path{InvariantTheory}, \path{Protocols}, \path{Obstruction}, \path{AuditAxioms}) depending on \emph{zero} external packages (no Mathlib), containing $113$ public theorems ($162$ theorems total, including $14$ \texttt{@[simp]} projection lemmas in \path{Field} and $49$ private helper lemmas) and compiling cleanly under \path{lake build --wfail} (\path{-DwarningAsError=true}). Every one of the $54$ headline theorems audited via \texttt{\#print axioms} in \path{CCZConc.AuditAxioms} depends solely on subsets of $\{\texttt{propext}, \texttt{Quot.sound}\}$: zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \path{native_decide} (\path{Lean.ofReduceBool}). Specifically, the Lean kernel formally checks:
+  \begin{itemize}[leftmargin=1.4em]
+    \item Theorem~\ref{thm:invariant}: Lemma~\ref{lem:phi6} over $\Zring$ (\path{phi6_bloch_identity}), exact diagonal inverse Gram identities for $n \in \{6,7,8,9\}$ (\path{cp_ceiling_n6_exact} through \path{cp_ceiling_n9_exact}), and the $n=10$ off-diagonal break (\path{gram_n10_offdiag_nonzero}). Note that writing $u = u_r + i u_i$ and $v = v_r + i v_i$, each polynomial identity in $(u, \bar{u}, v, \bar{v})$ is a real-coefficient polynomial identity in $(u_r, u_i, v_r, v_i) \in \mathbb{R}^4$; since a real polynomial vanishing on all of $\mathbb{Z}^4$ vanishes identically on $\mathbb{R}^4$, the Lean~4 proofs over $\Zring^2$ imply the corresponding identities for all $(u, v) \in \mathbb{C}^2$ (an external algebraic deduction outside the Lean kernel).
+    \item Theorems~\ref{thm:stab} and~\ref{thm:ksp}: mutual commutativity of all $7$ Paulis, universal $256$-dimensional CPTP completeness (\path{lambda_stab_cptp_completeness_universal} for $\Lambda_{\mathrm{stab}}$, and the abstract four-vector cancellation \path{ksp_four_kraus_vector_completeness} paired with \path{pauli_Z1_mul_Z2_eq_Z3_universal} for $\Lambda_{\CSP}$, alongside full $256$-basis-vector projector checks in \path{verify_zero_float.py}), exact decoding of all $5$ branches on $\{\ket{e_1}, \ket{e_3}\}$ (\path{decode_B1_on_e1} through \path{decode_B5_on_e3}), exact Dicke decomposition of all $3$ sectors, and exact universal polynomial identities over $\Zring$ (\path{prob_sum_lambda_stab}, \path{refutation_two_thirds_gap}, \path{prob_sum_lambda_csp}, extending identically to $\mathbb{C}^2$ via $\mathbb{Z}^4 \subset \mathbb{R}^4$).
+    \item Theorems~\ref{thm:ancilla} and~\ref{thm:obstruction}: arbitrary-$n$ Hilbert-space operator identities for ancilla elimination (\path{ancilla_elimination_Z_operator}, \path{ancilla_elimination_X_operator}, \path{ancilla_elimination_Y_operator}, and exact state-independent norm conservation \path{ancilla_elimination_norm2_half}), the direct $8$-to-$6$ qubit Bell-coordinate seam linking $B_4(7\ket{e_1}+\ket{e_3})$ to \path{buildV11_6} (\path{bell_v11_matches_buildV11_6}), exact support and flat Pauli spectrum $\{1^1, (\frac{1}{3})^{135}, 0^{120}\}$ of $\ket{\eta_-}$, exhaustive kernel certification of all $135$ minor stabilizer branches and all $120$ Class~II single-Pauli $\frac{1}{3}$-expectation witnesses, plus full $256$-Pauli representative spectrum checks.
+    \item Theorem~\ref{thm:bellman}(b): the bit-parity existence step of the even-weight $Z^a$ lemma over $\mathrm{BitVec}\ 8$ (\path{even_weight_triple_lemma}).
+  \end{itemize}
+  \item \textbf{Zero-float Python verification suite (\path{scripts/}, \path{tests/}, \path{certificates/}):}
+  Two exact integer, \path{fractions.Fraction}, and \path{int64} Gaussian-integer scripts (\path{verify_zero_float.py} and \path{verify_bellman_s11_exact.py}) audited by AST inspection to contain zero floating-point literals, zero \texttt{float}/\texttt{complex} calls, and zero floating-point dtype references (\texttt{AST=(0,0,0)}). Running \path{verify_bellman_s11_exact.py} independently computes all $153$ $G_{\mathrm{sym}}$-orbits ($4095$ Paulis) from scratch in $\approx 9.5$ minutes on $8$ CPU cores and regenerates \path{certificates/bellman_s11_153_orbits.json} deterministically; for fast CI execution, \path{pytest -W error} validates all $153$ certificate entries, live-recomputes $3$ representative orbits covering all achieved values $\{8, 10, 12\}$, and executes the complete \path{verify_zero_float.py} suite (including constructive $3$-qubit Clifford-to-$\ket{\CCZ}$ certification for all $135/135$ Class~I major branches, full flat-spectrum verification on all $240$ Class~II branches, and the $55$-triple Venn census).
+\end{enumerate}
+
+\paragraph{Honest formalization boundary.}
+The real-variable extension from $\mathbb{Z}^4$ to $\mathbb{R}^4$, the symbolic output assembly chaining the Lean-checked Dicke decompositions and decoders into $K_{S,r}\ket{\psi}^{\otimes 8} = \sigma_S\Phi_6\ket{\CCZ}\ket{0^5}$, the leaf-Clifford decoupling step (Step~2) and induction of Theorem~\ref{thm:ancilla}, the constructive $3$-qubit Clifford-to-$\ket{\CCZ}$ verification on all $135$ Class~I branches and full-spectrum verification on all $240$ Class~II branches of Theorem~\ref{thm:obstruction}(b), the full $153$-orbit ($4095$-Pauli) depth-$3$ Bellman recursion of Theorem~\ref{thm:bellman}(a), and the group-character step and $55$-triple Venn census of Theorem~\ref{thm:bellman}(b) are proved in the text and certified by exact zero-float Python arithmetic (\path{verify_zero_float.py} and \path{verify_bellman_s11_exact.py}) rather than inside the Lean~4 kernel, while the invariant-theoretic identities of Theorem~\ref{thm:invariant}, the CPTP and branch-decoder identities of Theorems~\ref{thm:stab}--\ref{thm:ksp}, the arbitrary-$n$ operator identities of Theorem~\ref{thm:ancilla}, the $8$-to-$6$ Bell seam and $255$-Pauli witness obstruction of Theorem~\ref{thm:obstruction}, and the bit-parity lemma of Theorem~\ref{thm:bellman}(b) are directly kernel-verified in Lean~4.36.0.
+
+\paragraph{AI assistance disclosure.}
+Parts of the exploratory symbolic search, Lean~4 proof engineering, and manuscript drafting were assisted by Google Antigravity AI agents under the direction and verification of the author; all mathematical claims are independently checked by the accompanying pure-Init Lean~4.36.0 proofs and zero-float integer verification scripts.
+
+{\sloppy\hbadness=2000
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,7 @@
+name = "CCZConc"
+version = "1.0.0"
+defaultTargets = ["CCZConc"]
+
+[[lean_lib]]
+name = "CCZConc"
+moreLeanArgs = ["-DwarningAsError=true"]

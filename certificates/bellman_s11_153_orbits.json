@@ -1,0 +1,1394 @@
+{
+  "theorem": "Exact Parity-Sector Bellman Optimality on S_11",
+  "total_paulis": 4095,
+  "symmetry_group_order": 48,
+  "num_orbits": 153,
+  "v11_norm2": 14,
+  "wbad_norm2": 2,
+  "global_max_norm2": "12",
+  "ratio_to_m3": "1",
+  "distribution": {
+    "12": 2275,
+    "10": 868,
+    "8": 952
+  },
+  "orbits": [
+    {
+      "orbit_id": 0,
+      "rep_a": 0,
+      "rep_b": 1,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "0",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 1,
+      "rep_a": 0,
+      "rep_b": 3,
+      "orbit_size": 6,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 2,
+      "rep_a": 0,
+      "rep_b": 6,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 3,
+      "rep_a": 0,
+      "rep_b": 21,
+      "orbit_size": 2,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 4,
+      "rep_a": 0,
+      "rep_b": 22,
+      "orbit_size": 6,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 5,
+      "rep_a": 0,
+      "rep_b": 23,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 6,
+      "rep_a": 0,
+      "rep_b": 63,
+      "orbit_size": 1,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 7,
+      "rep_a": 1,
+      "rep_b": 0,
+      "orbit_size": 8,
+      "plus_val": "8",
+      "minus_val": "0",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 8,
+      "rep_a": 1,
+      "rep_b": 1,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 9,
+      "rep_a": 1,
+      "rep_b": 2,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "0",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 10,
+      "rep_a": 1,
+      "rep_b": 3,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 11,
+      "rep_a": 1,
+      "rep_b": 4,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 12,
+      "rep_a": 1,
+      "rep_b": 6,
+      "orbit_size": 48,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 13,
+      "rep_a": 1,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 14,
+      "rep_a": 1,
+      "rep_b": 8,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 15,
+      "rep_a": 1,
+      "rep_b": 9,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 16,
+      "rep_a": 1,
+      "rep_b": 12,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 17,
+      "rep_a": 1,
+      "rep_b": 21,
+      "orbit_size": 8,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 18,
+      "rep_a": 1,
+      "rep_b": 22,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 19,
+      "rep_a": 1,
+      "rep_b": 23,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 20,
+      "rep_a": 1,
+      "rep_b": 24,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 21,
+      "rep_a": 1,
+      "rep_b": 25,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 22,
+      "rep_a": 1,
+      "rep_b": 29,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 23,
+      "rep_a": 1,
+      "rep_b": 42,
+      "orbit_size": 8,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 24,
+      "rep_a": 1,
+      "rep_b": 43,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 25,
+      "rep_a": 1,
+      "rep_b": 46,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 26,
+      "rep_a": 1,
+      "rep_b": 63,
+      "orbit_size": 8,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 27,
+      "rep_a": 3,
+      "rep_b": 0,
+      "orbit_size": 4,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 28,
+      "rep_a": 3,
+      "rep_b": 1,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 29,
+      "rep_a": 3,
+      "rep_b": 3,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 30,
+      "rep_a": 3,
+      "rep_b": 4,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 31,
+      "rep_a": 3,
+      "rep_b": 6,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 32,
+      "rep_a": 3,
+      "rep_b": 7,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 33,
+      "rep_a": 3,
+      "rep_b": 12,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 34,
+      "rep_a": 3,
+      "rep_b": 21,
+      "orbit_size": 8,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 35,
+      "rep_a": 3,
+      "rep_b": 22,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 36,
+      "rep_a": 3,
+      "rep_b": 23,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 37,
+      "rep_a": 3,
+      "rep_b": 24,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 38,
+      "rep_a": 3,
+      "rep_b": 29,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 39,
+      "rep_a": 3,
+      "rep_b": 63,
+      "orbit_size": 4,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 40,
+      "rep_a": 5,
+      "rep_b": 0,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 41,
+      "rep_a": 5,
+      "rep_b": 1,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 42,
+      "rep_a": 5,
+      "rep_b": 2,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 43,
+      "rep_a": 5,
+      "rep_b": 3,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 44,
+      "rep_a": 5,
+      "rep_b": 5,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 45,
+      "rep_a": 5,
+      "rep_b": 6,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 46,
+      "rep_a": 5,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 47,
+      "rep_a": 5,
+      "rep_b": 10,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "0",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 48,
+      "rep_a": 5,
+      "rep_b": 11,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 49,
+      "rep_a": 5,
+      "rep_b": 15,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 50,
+      "rep_a": 5,
+      "rep_b": 21,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 51,
+      "rep_a": 5,
+      "rep_b": 22,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 52,
+      "rep_a": 5,
+      "rep_b": 23,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 53,
+      "rep_a": 5,
+      "rep_b": 26,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 54,
+      "rep_a": 5,
+      "rep_b": 31,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 55,
+      "rep_a": 5,
+      "rep_b": 42,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 56,
+      "rep_a": 5,
+      "rep_b": 43,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 57,
+      "rep_a": 5,
+      "rep_b": 47,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 58,
+      "rep_a": 5,
+      "rep_b": 63,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 59,
+      "rep_a": 6,
+      "rep_b": 0,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 60,
+      "rep_a": 6,
+      "rep_b": 1,
+      "orbit_size": 48,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 61,
+      "rep_a": 6,
+      "rep_b": 2,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 62,
+      "rep_a": 6,
+      "rep_b": 3,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 63,
+      "rep_a": 6,
+      "rep_b": 5,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 64,
+      "rep_a": 6,
+      "rep_b": 6,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 65,
+      "rep_a": 6,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 66,
+      "rep_a": 6,
+      "rep_b": 9,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 67,
+      "rep_a": 6,
+      "rep_b": 11,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 68,
+      "rep_a": 6,
+      "rep_b": 15,
+      "orbit_size": 12,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 69,
+      "rep_a": 6,
+      "rep_b": 16,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 70,
+      "rep_a": 6,
+      "rep_b": 18,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 71,
+      "rep_a": 6,
+      "rep_b": 19,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 72,
+      "rep_a": 6,
+      "rep_b": 21,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 73,
+      "rep_a": 6,
+      "rep_b": 22,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 74,
+      "rep_a": 6,
+      "rep_b": 23,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 75,
+      "rep_a": 6,
+      "rep_b": 24,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 76,
+      "rep_a": 6,
+      "rep_b": 25,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 77,
+      "rep_a": 6,
+      "rep_b": 26,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 78,
+      "rep_a": 6,
+      "rep_b": 29,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 79,
+      "rep_a": 6,
+      "rep_b": 31,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 80,
+      "rep_a": 6,
+      "rep_b": 48,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 81,
+      "rep_a": 6,
+      "rep_b": 53,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 82,
+      "rep_a": 6,
+      "rep_b": 63,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 83,
+      "rep_a": 7,
+      "rep_b": 0,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 84,
+      "rep_a": 7,
+      "rep_b": 1,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 85,
+      "rep_a": 7,
+      "rep_b": 2,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 86,
+      "rep_a": 7,
+      "rep_b": 3,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 87,
+      "rep_a": 7,
+      "rep_b": 4,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 88,
+      "rep_a": 7,
+      "rep_b": 5,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 89,
+      "rep_a": 7,
+      "rep_b": 6,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 90,
+      "rep_a": 7,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 91,
+      "rep_a": 7,
+      "rep_b": 8,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 92,
+      "rep_a": 7,
+      "rep_b": 9,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 93,
+      "rep_a": 7,
+      "rep_b": 10,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 94,
+      "rep_a": 7,
+      "rep_b": 11,
+      "orbit_size": 48,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 95,
+      "rep_a": 7,
+      "rep_b": 12,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 96,
+      "rep_a": 7,
+      "rep_b": 13,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 97,
+      "rep_a": 7,
+      "rep_b": 14,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 98,
+      "rep_a": 7,
+      "rep_b": 15,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 99,
+      "rep_a": 7,
+      "rep_b": 16,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 100,
+      "rep_a": 7,
+      "rep_b": 18,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 101,
+      "rep_a": 7,
+      "rep_b": 19,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 102,
+      "rep_a": 7,
+      "rep_b": 21,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 103,
+      "rep_a": 7,
+      "rep_b": 22,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 104,
+      "rep_a": 7,
+      "rep_b": 23,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 105,
+      "rep_a": 7,
+      "rep_b": 24,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 106,
+      "rep_a": 7,
+      "rep_b": 25,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 107,
+      "rep_a": 7,
+      "rep_b": 26,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 108,
+      "rep_a": 7,
+      "rep_b": 28,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 109,
+      "rep_a": 7,
+      "rep_b": 29,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 110,
+      "rep_a": 7,
+      "rep_b": 31,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 111,
+      "rep_a": 7,
+      "rep_b": 32,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "8",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 112,
+      "rep_a": 7,
+      "rep_b": 33,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 113,
+      "rep_a": 7,
+      "rep_b": 36,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 114,
+      "rep_a": 7,
+      "rep_b": 37,
+      "orbit_size": 24,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 115,
+      "rep_a": 7,
+      "rep_b": 42,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 116,
+      "rep_a": 7,
+      "rep_b": 43,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 117,
+      "rep_a": 7,
+      "rep_b": 46,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 118,
+      "rep_a": 7,
+      "rep_b": 47,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 119,
+      "rep_a": 7,
+      "rep_b": 48,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 120,
+      "rep_a": 7,
+      "rep_b": 53,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "6",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 121,
+      "rep_a": 7,
+      "rep_b": 58,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 122,
+      "rep_a": 7,
+      "rep_b": 63,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 123,
+      "rep_a": 15,
+      "rep_b": 0,
+      "orbit_size": 3,
+      "plus_val": "4",
+      "minus_val": "8",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 124,
+      "rep_a": 15,
+      "rep_b": 1,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 125,
+      "rep_a": 15,
+      "rep_b": 3,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 126,
+      "rep_a": 15,
+      "rep_b": 5,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 127,
+      "rep_a": 15,
+      "rep_b": 6,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 128,
+      "rep_a": 15,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 129,
+      "rep_a": 15,
+      "rep_b": 15,
+      "orbit_size": 6,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 130,
+      "rep_a": 15,
+      "rep_b": 21,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 131,
+      "rep_a": 15,
+      "rep_b": 22,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 132,
+      "rep_a": 15,
+      "rep_b": 23,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 133,
+      "rep_a": 15,
+      "rep_b": 26,
+      "orbit_size": 6,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 134,
+      "rep_a": 15,
+      "rep_b": 31,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 135,
+      "rep_a": 15,
+      "rep_b": 63,
+      "orbit_size": 3,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 136,
+      "rep_a": 27,
+      "rep_b": 0,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 137,
+      "rep_a": 27,
+      "rep_b": 1,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 138,
+      "rep_a": 27,
+      "rep_b": 3,
+      "orbit_size": 12,
+      "plus_val": "8",
+      "minus_val": "4",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 139,
+      "rep_a": 27,
+      "rep_b": 4,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 140,
+      "rep_a": 27,
+      "rep_b": 5,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 141,
+      "rep_a": 27,
+      "rep_b": 6,
+      "orbit_size": 48,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 142,
+      "rep_a": 27,
+      "rep_b": 7,
+      "orbit_size": 48,
+      "plus_val": "6",
+      "minus_val": "4",
+      "total_val": "10"
+    },
+    {
+      "orbit_id": 143,
+      "rep_a": 27,
+      "rep_b": 12,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 144,
+      "rep_a": 27,
+      "rep_b": 13,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "8",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 145,
+      "rep_a": 27,
+      "rep_b": 14,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 146,
+      "rep_a": 27,
+      "rep_b": 21,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 147,
+      "rep_a": 27,
+      "rep_b": 22,
+      "orbit_size": 12,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 148,
+      "rep_a": 27,
+      "rep_b": 23,
+      "orbit_size": 24,
+      "plus_val": "4",
+      "minus_val": "4",
+      "total_val": "8"
+    },
+    {
+      "orbit_id": 149,
+      "rep_a": 27,
+      "rep_b": 25,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 150,
+      "rep_a": 27,
+      "rep_b": 29,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 151,
+      "rep_a": 27,
+      "rep_b": 31,
+      "orbit_size": 24,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    },
+    {
+      "orbit_id": 152,
+      "rep_a": 27,
+      "rep_b": 63,
+      "orbit_size": 6,
+      "plus_val": "6",
+      "minus_val": "6",
+      "total_val": "12"
+    }
+  ]
+}
